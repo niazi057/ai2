@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import config from '../config.js';
-import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
+import { generateWAMessageFromContent } from 'baileys';
 import { loadViewOnce } from '../lib/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
