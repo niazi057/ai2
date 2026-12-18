@@ -10,7 +10,7 @@ import {
     isJidNewsletter,
     generateMessageIDV2,
     normalizeMessageContent
-} from '@whiskeysockets/baileys';
+} from 'baileys';
 
 const __filename = fileURLToPath(import.meta.url);
 
