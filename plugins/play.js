@@ -15,6 +15,45 @@ async function searchFirst(query) {
     return first;
 }
 
+// Primary downloader: /downloader/ytmp3
+async function getAudioByDownloader(url) {
+    const res = await axios.get(`${API}/downloader/ytmp3`, {
+        params: { url },
+        timeout: 120000
+    });
+    const r = res.data?.result;
+    const downloadUrl = r?.downloadUrl || r?.download_url;
+    if (!res.data?.status || !downloadUrl) throw new Error("downloader/ytmp3 failed");
+    return {
+        downloadUrl,
+        title: r.title,
+        channel: r.channel,
+        durationLabel: r.durationLabel,
+        thumbnail: r.thumbnail
+    };
+}
+
+// Fallback downloader: /media/play
+async function getAudioByMediaPlay(query) {
+    const res = await axios.get(`${API}/media/play`, {
+        params: { query },
+        timeout: 120000
+    });
+    const downloadUrl = res.data?.downloadUrl;
+    if (!res.data?.status || !downloadUrl) throw new Error("media/play failed");
+    return { downloadUrl };
+}
+
+// Race: pehle ytmp3, fail ho to media/play
+async function getAudio(url, query) {
+    try {
+        return await getAudioByDownloader(url);
+    } catch (e1) {
+        console.error("ytmp3 failed, trying media/play:", e1.message);
+        return await getAudioByMediaPlay(query);
+    }
+}
+
 function card(kind, meta) {
     return [
         `╭─❖ ᴀʜᴍᴀᴅ ᴍᴅ ❖─╮`,
@@ -22,9 +61,9 @@ function card(kind, meta) {
         `🎧 *${kind}*`,
         ``,
         `🎵 *Title:* ${meta.title || "Unknown"}`,
-        `⏱️ *Duration:* ${meta.duration || "Unknown"}`,
+        `⏱️ *Duration:* ${meta.duration || meta.durationLabel || "Unknown"}`,
         meta.views != null ? `👀 *Views:* ${Number(meta.views).toLocaleString("en-US")}` : null,
-        meta.author ? `📺 *Author:* ${meta.author}` : null,
+        (meta.author || meta.channel) ? `📺 *Author:* ${meta.author || meta.channel}` : null,
         `📥 *Status:* Downloading...`,
         ``,
         `© ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀꜱꜱᴀɴ`
@@ -51,19 +90,12 @@ cmd({
         } else {
             await reply(card("PLAY", meta));
         }
-        const res = await axios.get(`${API}/media/play`, {
-            params: { query: meta.url || q },
-            timeout: 120000
-        });
-        const downloadUrl = res.data?.downloadUrl;
-        if (!res.data?.status || !downloadUrl) {
-            return reply("❌ Audio download nahi ho saka, dobara try karo.");
-        }
+        const audio = await getAudio(meta.url || q, meta.url || q);
         await conn.sendMessage(from, {
-            audio: { url: downloadUrl },
+            audio: { url: audio.downloadUrl },
             mimetype: "audio/mpeg",
             ptt: false,
-            fileName: `${(meta.title || "ahmad-md").slice(0, 60)}.mp3`
+            fileName: `${(audio.title || meta.title || "ahmad-md").slice(0, 60)}.mp3`
         }, { quoted: mek });
     } catch (e) {
         console.error("AHMAD PLAY ERROR:", e.message);
