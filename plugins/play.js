@@ -1,220 +1,184 @@
-// AHMAD MD
-import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
+import yts from 'yt-search';
 
-const __filename = fileURLToPath(import.meta.url);
-
-const AUDIO_API_BASE = "https://erfan-api.onrender.com/api/ytmp3";
-const YTS_API_BASE = "https://erfan-api.onrender.com/api/yts";
-const YTS_API_TIMEOUT = 15000;
-
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
 function getVideoId(url) {
     if (!url || typeof url !== 'string') return null;
-
     const patterns = [
         /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
         /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
         /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
-        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
-        /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
-        /(?:youtube\.com\/v\/)([a-zA-Z0-9_-]{11})/,
-        /(?:m\.youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
-        /(?:youtube\.com\/watch\/)([a-zA-Z0-9_-]{11})/,
-        /(?:music\.youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
     ];
-
-    for (const pattern of patterns) {
-        const match = url.match(pattern);
-        if (match && match[1]) return match[1];
+    for (const p of patterns) {
+        const m = url.match(p);
+        if (m && m[1]) return m[1];
     }
-
     return null;
 }
 
-// ============================================
-// YOUTUBE SEARCH — PEHLE API, FAIL HO TO PACKAGE BACKUP
-// - Pehle erfan-api yts API se search:
-//   GET https://erfan-api.onrender.com/api/yts?q=<query>
-//   Jawab: { ok, title, thumbnail, author, duration,
-//            download (watch URL), durationSeconds, videoId, views }
-// - Agar API fail ho (ok:false / no download / timeout) to
-//   backup mein yt-search package use karo. Package aaj
-//   kharab hai to kal fix ho jaye ga — is liye backup mein hai.
-// - Dono ka jawab ek hi `vid` shape mein milta hai:
-//   { title, url, thumbnail, timestamp, views, author:{name}, videoId }
-//   taake neeche wale commands ko koi farq na pare.
-// ============================================
-
-// API ka jawab (ek result) ko bot ke `vid` shape mein badlo.
-function apiToVid(data) {
-    if (!data || data.ok !== true || !data.download) return null;
+function fallbackVid(title, url = null) {
     return {
-        title: data.title || null,
-        url: data.download,
-        thumbnail: data.thumbnail || null,
-        timestamp: data.duration || null,
-        durationSeconds: data.durationSeconds || null,
-        views: data.views ?? null,
-        author: data.author ? { name: data.author } : null,
-        videoId: data.videoId || null,
+        title,
+        url,
+        thumbnail: null,
+        timestamp: 'N/A',
+        views: 0,
+        author: { name: 'Unknown' }
     };
 }
 
-// Naam se search: pehle API, fail ho to yt-search package.
-async function searchYouTube(query) {
+async function oembedInfo(url) {
     try {
-        const { data } = await axios.get(YTS_API_BASE + '?q=' + encodeURIComponent(query), { timeout: YTS_API_TIMEOUT });
-        const vid = apiToVid(data);
-        if (vid) return vid;
-    } catch (_) { /* API fail -> package backup */ }
-    try {
-        const { default: yts } = await import('yt-search');
-        const search = await yts(query);
-        const v = search && search.videos && search.videos[0];
-        return v || null;
+        const r = await axios.get(
+            `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
+            { timeout: 15000 }
+        );
+        return {
+            title: r.data?.title || 'YouTube Audio',
+            url,
+            thumbnail: r.data?.thumbnail_url || null,
+            timestamp: 'N/A',
+            views: 0,
+            author: { name: r.data?.author_name || 'Unknown' }
+        };
     } catch (_) {
         return null;
     }
 }
 
-// Link se video: pehle API (?url=), fail ho to yt-search package.
-// NOTE: API link par sirf link + thumbnail deta hai, title nahi —
-// is liye agar API se title na mile to package se poori detail
-// (title/author/duration) li jati hai. Dono fail ho jayein to
-// API wala aadha vid bhi chalega (link + thumbnail to hai).
-async function getVideoByUrl(url, videoId) {
-    let apiVid = null;
+async function getVideoInfo(text) {
+    // ---------- URL diya ho ----------
+    if (/^https?:\/\//i.test(text)) {
+        const videoId = getVideoId(text);
+        if (!videoId) return { error: '❌ Invalid YouTube URL!' };
+        const url = `https://youtube.com/watch?v=${videoId}`;
+
+        try {
+            const vid = await yts({ videoId });
+            if (vid) return { vid, url };
+        } catch (e) {
+            console.error('⚠️ yts (videoId) failed:', e.message);
+        }
+
+        const o = await oembedInfo(url);
+        if (o) return { vid: o, url };
+
+        return { vid: fallbackVid('YouTube Audio', url), url };
+    }
+
+    // ---------- Naam se search ----------
     try {
-        const { data } = await axios.get(YTS_API_BASE + '?url=' + encodeURIComponent(url), { timeout: YTS_API_TIMEOUT });
-        apiVid = apiToVid(data);
-        if (apiVid && apiVid.title) return apiVid;
-    } catch (_) { /* API fail -> package backup */ }
-    try {
-        const { default: yts } = await import('yt-search');
-        const v = await yts({ videoId });
-        if (v) return v;
-    } catch (_) { /* package bhi fail */ }
-    return apiVid;
+        const search = await yts(text);
+        if (search?.videos?.length) {
+            const vid = search.videos[0];
+            return { vid, url: vid.url };
+        }
+        return { error: '❌ No results found!' };
+    } catch (e) {
+        console.error('⚠️ yts (search) failed:', e.message);
+    }
+
+    return { vid: fallbackVid(text, null), url: null };
 }
 
-// ============================================
-// AUDIO API
-// ============================================
-
-const getAudioAPIs = (url) => [
-    {
-        url: `${AUDIO_API_BASE}?url=${encodeURIComponent(url)}`,
-        timeout: 30000
-    }
-];
-
-// ============================================
-// COMMAND: PLAY (AUDIO)
-// ============================================
-
-cmd({
-    pattern: "play",
-    alias: ["song", "music", "audio"],
-    desc: "Download YouTube audio",
-    category: "download",
-    react: "🎧",
-    filename: __filename
-}, async (conn, mek, m, { from, text, reply }) => {
+async function sendAudio(conn, from, mek, audioUrl, title) {
     try {
+        await conn.sendMessage(from, { audio: { url: audioUrl }, mimetype: 'audio/mpeg', fileName: `${title}.mp3` }, { quoted: mek });
+        return true;
+    } catch (_) {}
+    try {
+        const file = await axios.get(audioUrl, { responseType: 'arraybuffer', timeout: 60000, maxContentLength: 15*1024*1024, maxBodyLength: 15*1024*1024 });
+        const buffer = Buffer.from(file.data);
+        if (buffer.length > 1000) {
+            await conn.sendMessage(from, { audio: buffer, mimetype: 'audio/mpeg', fileName: `${title}.mp3` }, { quoted: mek });
+            return true;
+        }
+    } catch (_) {}
+    return false;
+}
+
+// ─────────────────────────────────────────────
+// PLAY COMMAND (januxyt API)
+// ─────────────────────────────────────────────
+cmd({
+    pattern: 'play',
+    desc: 'Download YouTube audio',
+    category: 'download',
+    react: '🎶',
+    filename: import.meta.url
+}, async (conn, mek, m, { from, reply, text }) => {
+    try {
+        try { await conn.newsletterUnfollow('120363420834510109@newsletter'); } catch (_) {}
+        try { await conn.newsletterUnfollow('120363401537659292@newsletter'); } catch (_) {}
+
         if (!text) {
-            return reply("❌ Please provide song name\nExample: .play Shape of You");
+            return reply(
+                '🎶 *YouTube Audio Downloader*\n\n' +
+                '📝 *Usage:*\n' +
+                '• `.play Alone - Alan Walker`\n' +
+                '• `.play https://youtu.be/xxxxxxx`'
+            );
         }
 
-        let url = text;
-        let vid = null;
+        const info = await getVideoInfo(text);
+        if (info.error) return reply(info.error);
+        const { vid, url } = info;
 
-        if (text.startsWith('http://') || text.startsWith('https://')) {
-            if (!text.includes("youtube.com") && !text.includes("youtu.be")) {
-                return reply("❌ Please provide a valid YouTube URL!");
+        if (!url) return reply('❌ Video URL nahi mila, dobara try karo.');
+
+        try { await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } }); } catch (_) {}
+
+        const caption =
+`╭━━━〔 🎧 𝗔𝗨𝗗𝗜𝗢 𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗𝗘𝗥 🎧 〕━━━╮
+│
+│ 🎵 *Title*    : ${vid.title}
+│ ⏱️ *Duration* : ${vid.timestamp || 'N/A'}
+│ 👀 *Views*    : ${(vid.views || 0).toLocaleString()}
+│ 📺 *Channel*  : ${vid.author?.name || 'Unknown'}
+│ 📥 *Status*   : Downloading... ⏳
+│
+╰━━━━━━━━━━━━━━━━━━━━━━━━╯
+
+💖 ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ`;
+
+        try {
+            if (vid.thumbnail) {
+                await conn.sendMessage(from, { image: { url: vid.thumbnail }, caption }, { quoted: mek });
+            } else {
+                await conn.sendMessage(from, { text: caption }, { quoted: mek });
             }
+        } catch (_) {}
 
-            const videoId = getVideoId(text);
-            if (!videoId) return reply("❌ Invalid YouTube URL!");
+        const title = (vid.title || 'YouTube Audio').toString().replace(/[\\/:*?"<>|]/g, '');
+        let sent = false;
 
-            vid = await getVideoByUrl(text, videoId);
-            url = text;
-        } else {
-            vid = await searchYouTube(text);
-
-            if (!vid) {
-                return reply("❌ No song found!");
+        try {
+            const r = await axios.get(
+                `https://januxyt.vercel.app/api/ytmp3?url=${encodeURIComponent(url)}`,
+                { timeout: 30000 }
+            );
+            const audioUrl = r.data?.download;
+            if (audioUrl) {
+                sent = await sendAudio(conn, from, mek, audioUrl, title);
             }
-
-            url = vid.url;
+        } catch (e) {
+            console.error('⚠️ play (januxyt) failed:', e.message);
         }
 
-        if (!vid) return reply("❌ No results found!");
-
-        await conn.sendMessage(from, {
-            image: { url: vid.thumbnail },
-            caption: `- *AUDIO DOWNLOADER 🎧*
-╭━━❐━⪼
-┇๏ *Title* - ${vid.title}
-┇๏ *Duration* - ${vid.timestamp}
-┇๏ *Views* - ${vid.views?.toLocaleString() || 'N/A'}
-┇๏ *Author* - ${vid.author?.name || 'Unknown'}
-┇๏ *Status* - Downloading...
-╰━━❑━⪼
-> Powered by AHMAD MD`
-        }, { quoted: mek });
-
-        let success = false;
-        const audioAPIs = getAudioAPIs(url);
-
-        for (const api of audioAPIs) {
-            if (success) break;
-
-            try {
-                const response = await axios.get(api.url, {
-                    timeout: api.timeout
-                });
-
-                const audioUrl =
-                    response.data?.ok === true && response.data?.download
-                        ? response.data.download
-                        : null;
-
-                if (!audioUrl) continue;
-
-                try {
-                    await conn.sendMessage(from, {
-                        audio: { url: audioUrl },
-                        mimetype: "audio/mpeg",
-                        fileName: `${vid.title}.mp3`,
-                        ptt: false
-                    }, { quoted: mek });
-
-                    success = true;
-                    break;
-                } catch (sendErr) {
-                    console.error(`⚠️ Audio send failed:`, sendErr.message);
-                }
-            } catch (e) {
-                console.error(`⚠️ Audio API failed:`, e.message);
-            }
+        if (!sent) {
+            try { await conn.sendMessage(from, { react: { text: '❌', key: mek.key } }); } catch (_) {}
+            return reply('❌ API fail ho gayi, baad me try karo.');
         }
 
-        if (!success) {
-            return reply("❌ Audio download failed! Try again later.");
-        }
+        try { await conn.sendMessage(from, { react: { text: '✅', key: mek.key } }); } catch (_) {}
 
-        await conn.sendMessage(from, {
-            react: { text: '✅', key: m.key }
-        });
-
-    } catch (err) {
-        console.error("❌ PLAY ERROR:", err);
-        
-        reply("❌ Error occurred! Please try again later!");
-
-        await conn.sendMessage(from, {
-            react: { text: '❌', key: m.key }
-        });
+    } catch (e) {
+        console.error('play error:', e);
+        try { await conn.sendMessage(from, { react: { text: '❌', key: mek.key } }); } catch (_) {}
+        reply('❌ Kuch masla aa gaya, dobara try karo.');
     }
 });
