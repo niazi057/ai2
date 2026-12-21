@@ -2,7 +2,7 @@ import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { lidToPhone } from '../lib/functions.js';
-import { SECURITY_KEY, API_BASE_URL } from '../lib/ahmii.js';
+import { SECURITY_KEY, API_BASE_URL } from '../lib/jawi.js';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 // ═══════════════════════════════════════════
 const SERVERS_URL = `${API_BASE_URL}/servers`;
 const KEY = SECURITY_KEY;
-const BOT_NAME = 'KAMRAN MD';
+const BOT_NAME = 'AHMAD HASSAN';
 
 // ═══════════════════════════════════════════
 // HELPERS
