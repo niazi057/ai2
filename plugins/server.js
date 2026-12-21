@@ -2,7 +2,7 @@ import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { lidToPhone } from '../lib/functions.js';
-import { SECURITY_KEY, API_BASE_URL } from '../lib/jawi.js';
+import { SECURITY_KEY, API_BASE_URL } from '../lib/ahmii.js';
 
 const __filename = fileURLToPath(import.meta.url);
 
