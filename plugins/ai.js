@@ -1,25 +1,36 @@
 import { cmd } from '../command.js';
 import axios from 'axios';
 
-// 🔑 NEW API Config (Ahmad)
-const API_BASE = 'https://qadeer-xtech-apis.vercel.app/api/qadeerai/ai';
-const FALLBACK_MODEL = 'chatgpt';
+// 🔑 NEW API Config (Qadeer XTech — old API format)
+const API_BASE = 'https://qadeerxd-apis.onrender.com/ai';
+const FALLBACK_MODEL = 'gemini';
 
 // ─────────────────────────────────────────────
-// HELPER — call Ahmad AI endpoint (auto fallback to chatgpt)
+// HELPER — call Qadeer AI endpoint
+// Response shape: { status, statusCode, creator, result: { response, session_id } }
 // ─────────────────────────────────────────────
 async function askAI(platform, q) {
-    // Try requested model first
-    const modelsToTry = [platform, FALLBACK_MODEL].filter((v, i, a) => v && a.indexOf(v) === i);
+    // Try requested model first, then fallback
+    const modelsToTry = [platform, FALLBACK_MODEL].filter(
+        (v, i, a) => v && a.indexOf(v) === i
+    );
 
     for (const model of modelsToTry) {
         try {
-            const apiUrl = `${API_BASE}/${model}?prompt=${encodeURIComponent(q)}`;
+            const apiUrl = `${API_BASE}/${model}?q=${encodeURIComponent(q)}`;
             const res = await axios.get(apiUrl, { timeout: 30000 });
-            if (res.data?.status && res.data?.result) {
-                return res.data.result;
+
+            // New API response: { status: true, result: { response: "..." } }
+            const result = res.data?.result;
+
+            if (result && typeof result === 'object' && result.response) {
+                return result.response;
             }
-            if (res.data?.result) return res.data.result;
+            // Fallback: agar result direct string ho
+            if (typeof result === 'string' && result.length) {
+                return result;
+            }
+
             console.error(`⚠️ /${model} bad response:`, res.data);
         } catch (e) {
             console.error(`⚠️ /${model} failed:`, e.message);
@@ -87,7 +98,7 @@ function makeAICommand({ pattern, platform, alias = [], desc, react = '🤖' }) 
 }
 
 // ─────────────────────────────────────────────
-// 🧠 70+ AI COMMANDS — FAMOUS MODELS (unchanged)
+// 🧠 70+ AI COMMANDS — FAMOUS MODELS
 // ─────────────────────────────────────────────
 const AI_LIST = [
     // ── OpenAI Family ──
