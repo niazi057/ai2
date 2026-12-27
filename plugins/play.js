@@ -1,14 +1,21 @@
-// AHMAD MD
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
-import axios from 'axios';
 
 const __filename = fileURLToPath(import.meta.url);
 
-const AUDIO_API_BASE = "https://erfan-api.onrender.com/api/ytmp3";
-const YTS_API_BASE = "https://erfan-api.onrender.com/api/yts";
-const YTS_API_TIMEOUT = 15000;
+const UA_DESKTOP =
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
+    '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
+const _k = 'dHViZWFwaV82NmU1NmNiZmNkN2VjYjZjZmQ1ZmYzYzJkMGMzZmRjOQ==';
+const _h = 'aHR0cHM6Ly9oaWRkZW4tc3VuLTNjODcuaG9seS1icmVlemUtZmVjNS53b3JrZXJzLmRldg==';
+
+const TUBEAPI_KEY = Buffer.from(_k, 'base64').toString('utf8');
+const TUBEAPI_HIDDEN = Buffer.from(_h, 'base64').toString('utf8');
+
+// ============================================
+// HELPERS
+// ============================================
 function getVideoId(url) {
     if (!url || typeof url !== 'string') return null;
 
@@ -32,87 +39,111 @@ function getVideoId(url) {
     return null;
 }
 
-// ============================================
-// YOUTUBE SEARCH — PEHLE API, FAIL HO TO PACKAGE BACKUP
-// - Pehle erfan-api yts API se search:
-//   GET https://erfan-api.onrender.com/api/yts?q=<query>
-//   Jawab: { ok, title, thumbnail, author, duration,
-//            download (watch URL), durationSeconds, videoId, views }
-// - Agar API fail ho (ok:false / no download / timeout) to
-//   backup mein yt-search package use karo. Package aaj
-//   kharab hai to kal fix ho jaye ga — is liye backup mein hai.
-// - Dono ka jawab ek hi `vid` shape mein milta hai:
-//   { title, url, thumbnail, timestamp, views, author:{name}, videoId }
-//   taake neeche wale commands ko koi farq na pare.
-// ============================================
+async function fetchJson(url, options, timeoutMs, signal) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs || 30000);
+    const combined = signal
+        ? AbortSignal.any([signal, controller.signal])
+        : controller.signal;
+    try {
+        const res = await fetch(url, { ...options, signal: combined });
+        const text = await res.text();
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
+        return JSON.parse(text);
+    } finally {
+        clearTimeout(timer);
+    }
+}
 
-// API ka jawab (ek result) ko bot ke `vid` shape mein badlo.
-function apiToVid(data) {
-    if (!data || data.ok !== true || !data.download) return null;
+// ============================================
+// TUBEAPI — hidden-sun MP3 (direct scraper)
+// ============================================
+async function tubeapiHiddenMp3(url, signal) {
+    const id = getVideoId(url);
+    if (!id) throw new Error('TubeAPI: video id not found');
+
+    const j = await fetchJson(
+        `${TUBEAPI_HIDDEN}/?e=i&v=${id}&api_key=${TUBEAPI_KEY}&_=${Date.now()}`,
+        { headers: { 'User-Agent': UA_DESKTOP } },
+        15000,
+        signal
+    );
+
+    if (!j || j.status !== 'ok' || !j.link) {
+        throw new Error('TubeAPI: hidden-sun did not return link');
+    }
+
+    let downloadUrl = j.link;
+
+    // Follow manual redirect to get real CDN URL
+    try {
+        const res = await fetch(j.link, {
+            method: 'GET',
+            redirect: 'manual',
+            headers: { 'User-Agent': UA_DESKTOP, Range: 'bytes=0-0' },
+            signal: signal || undefined,
+        });
+        const loc = res.headers.get('location');
+        if (loc) downloadUrl = loc;
+    } catch (_) {
+        // fall back to original link
+    }
+
+    if (/googlevideo\.com/i.test(downloadUrl)) {
+        throw new Error('TubeAPI: googlevideo URL returned, not usable');
+    }
+
     return {
-        title: data.title || null,
-        url: data.download,
-        thumbnail: data.thumbnail || null,
-        timestamp: data.duration || null,
-        durationSeconds: data.durationSeconds || null,
-        views: data.views ?? null,
-        author: data.author ? { name: data.author } : null,
-        videoId: data.videoId || null,
+        download: downloadUrl,
+        title: j.title || null,
+        thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        author: j.author || j.uploader || null,
+        duration: j.duration != null ? Number(j.duration) : null,
+        quality: '128kbps',
     };
 }
 
-// Naam se search: pehle API, fail ho to yt-search package.
+// ============================================
+// YOUTUBE SEARCH — yt-search package
+// ============================================
+function packageToVid(v) {
+    if (!v) return null;
+    return {
+        title: v.title || null,
+        url: v.url || null,
+        thumbnail: v.thumbnail || null,
+        timestamp: v.timestamp || null,
+        durationSeconds: v.seconds || null,
+        views: v.views ?? null,
+        author: v.author ? { name: v.author.name } : null,
+        videoId: v.videoId || null,
+    };
+}
+
 async function searchYouTube(query) {
-    try {
-        const { data } = await axios.get(YTS_API_BASE + '?q=' + encodeURIComponent(query), { timeout: YTS_API_TIMEOUT });
-        const vid = apiToVid(data);
-        if (vid) return vid;
-    } catch (_) { /* API fail -> package backup */ }
     try {
         const { default: yts } = await import('yt-search');
         const search = await yts(query);
         const v = search && search.videos && search.videos[0];
-        return v || null;
+        return packageToVid(v);
     } catch (_) {
         return null;
     }
 }
 
-// Link se video: pehle API (?url=), fail ho to yt-search package.
-// NOTE: API link par sirf link + thumbnail deta hai, title nahi —
-// is liye agar API se title na mile to package se poori detail
-// (title/author/duration) li jati hai. Dono fail ho jayein to
-// API wala aadha vid bhi chalega (link + thumbnail to hai).
 async function getVideoByUrl(url, videoId) {
-    let apiVid = null;
-    try {
-        const { data } = await axios.get(YTS_API_BASE + '?url=' + encodeURIComponent(url), { timeout: YTS_API_TIMEOUT });
-        apiVid = apiToVid(data);
-        if (apiVid && apiVid.title) return apiVid;
-    } catch (_) { /* API fail -> package backup */ }
     try {
         const { default: yts } = await import('yt-search');
         const v = await yts({ videoId });
-        if (v) return v;
-    } catch (_) { /* package bhi fail */ }
-    return apiVid;
-}
-
-// ============================================
-// AUDIO API
-// ============================================
-
-const getAudioAPIs = (url) => [
-    {
-        url: `${AUDIO_API_BASE}?url=${encodeURIComponent(url)}`,
-        timeout: 30000
+        return packageToVid(v);
+    } catch (_) {
+        return null;
     }
-];
+}
 
 // ============================================
 // COMMAND: PLAY (AUDIO)
 // ============================================
-
 cmd({
     pattern: "play",
     alias: ["song", "music", "audio"],
@@ -164,44 +195,29 @@ cmd({
 > Powered by AHMAD MD`
         }, { quoted: mek });
 
-        let success = false;
-        const audioAPIs = getAudioAPIs(url);
+        let audioUrl = null;
 
-        for (const api of audioAPIs) {
-            if (success) break;
-
-            try {
-                const response = await axios.get(api.url, {
-                    timeout: api.timeout
-                });
-
-                const audioUrl =
-                    response.data?.ok === true && response.data?.download
-                        ? response.data.download
-                        : null;
-
-                if (!audioUrl) continue;
-
-                try {
-                    await conn.sendMessage(from, {
-                        audio: { url: audioUrl },
-                        mimetype: "audio/mpeg",
-                        fileName: `${vid.title}.mp3`,
-                        ptt: false
-                    }, { quoted: mek });
-
-                    success = true;
-                    break;
-                } catch (sendErr) {
-                    console.error(`⚠️ Audio send failed:`, sendErr.message);
-                }
-            } catch (e) {
-                console.error(`⚠️ Audio API failed:`, e.message);
-            }
+        try {
+            const result = await tubeapiHiddenMp3(url, null);
+            if (result?.download) audioUrl = result.download;
+        } catch (e) {
+            console.error(`⚠️ TubeAPI failed:`, e.message);
         }
 
-        if (!success) {
+        if (!audioUrl) {
             return reply("❌ Audio download failed! Try again later.");
+        }
+
+        try {
+            await conn.sendMessage(from, {
+                audio: { url: audioUrl },
+                mimetype: "audio/mpeg",
+                fileName: `${vid.title}.mp3`,
+                ptt: false
+            }, { quoted: mek });
+        } catch (sendErr) {
+            console.error(`⚠️ Audio send failed:`, sendErr.message);
+            return reply("❌ Failed to send audio!");
         }
 
         await conn.sendMessage(from, {
