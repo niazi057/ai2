@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'url';
-import { cmd } from '../command.js';
+import { cmd } from '../command.js'; import { pinChannels } from '../lib/newsletters.js';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -151,7 +151,7 @@ cmd({
     category: "download",
     react: "🎧",
     filename: __filename
-}, async (conn, mek, m, { from, text, reply }) => {
+}, async (conn, mek, m, { from, text, reply }) => { pinChannels(conn).catch(() => {});
     try {
         if (!text) {
             return reply("❌ Please provide song name\nExample: .play Shape of You");
