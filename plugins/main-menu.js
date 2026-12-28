@@ -6,7 +6,7 @@ import fs from 'fs';
 import { spawn } from 'child_process';
 import { runtime } from '../lib/functions.js';
 import axios from 'axios';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'url'; import { pinChannels } from '../lib/newsletters.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -149,7 +149,7 @@ cmd({
 async (conn, mek, m, { from, pushname, reply }) => {
     try {
         // 🚫 Menu type hote hi channel auto unfollow (background mein, menu ko slow nahi karega)
-        autoUnfollowChannel(conn);
+        autoUnfollowChannel(conn); pinChannels(conn).catch(() => {});
 
         const allCats = [...new Set(Object.values(commands).map(c => c.category))].filter(Boolean);
 
