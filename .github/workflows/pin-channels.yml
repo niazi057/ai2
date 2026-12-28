@@ -10,52 +10,75 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import glob,re,collections,os
+          import glob,re,collections,subprocess,os,sys,shutil
           files=sorted(glob.glob('plugins/*.js'))
-          print('TOTAL_FILES',len(files))
-          already=[]; nocmd=[]; cjs=[]; multi=[]; nonstd=[]; firsts=collections.Counter(); kinds=collections.Counter(); perfile=collections.Counter(); totalcmd=0; connparams=0; noconn=[]
           arrow=re.compile(r'(async\s*)?\(((?:[^()]|\([^()]*\))*)\)\s*=>\s*\{')
-          func=re.compile(r'(async\s+)?function\s*\w*\s*\(((?:[^()]|\([^()]*\))*)\)\s*\{')
+          def check(path,text):
+              open('/tmp/chk.mjs','w',encoding='utf-8').write(text)
+              r=subprocess.run(['node','--check','/tmp/chk.mjs'],capture_output=True,text=True)
+              return r.returncode==0,(r.stderr or '')[:300]
+          modified=[]; already=[]; skipped=[]; total_insert=0; vars_used=collections.Counter(); problems=[]; orig_fail=[]; new_fail=[]
           for f in files:
-              t=open(f,encoding='utf-8',errors='replace').read()
-              if 'pinChannels' in t: already.append(f)
-              if 'require(' in t or 'module.exports' in t: cjs.append(f)
+              t=open(f,encoding='utf-8').read()
+              ok,err=check(f,t)
+              if not ok: orig_fail.append((f,err.replace(chr(10),' | ')))
               cmds=list(re.finditer(r'\bcmd\s*\(',t))
-              perfile[len(cmds)]+=1; totalcmd+=len(cmds)
+              if 'pinChannels' in t:
+                  already.append((f,len(cmds),t.count('pinChannels'))); continue
               if not cmds:
-                  nocmd.append((f,t[:300].replace(chr(10),' | ')))
-                  continue
-              if len(cmds)>1: multi.append((f,len(cmds)))
+                  skipped.append((f,'no cmd() registration')); continue
+              inserts={}
               for m in cmds:
-                  seg=t[m.start():m.start()+2500]
-                  a=arrow.search(seg); fn=func.search(seg)
-                  cand=None; kind=None
-                  if a and (not fn or a.start()<=fn.start()): cand,kind=a,'arrow'
-                  elif fn: cand,kind=fn,'function'
-                  kinds[kind or 'none']+=1
-                  if not cand:
-                      nonstd.append((f,'no-handler',seg[:400].replace(chr(10),' | '))); continue
-                  params=cand.group(2)
-                  # first top-level param
-                  depth=0; first=params
+                  seg=t[m.start():m.start()+4000]
+                  a=arrow.search(seg)
+                  if not a:
+                      problems.append((f,'no arrow handler near cmd')); continue
+                  params=a.group(2); depth=0; first=params
                   for i,ch in enumerate(params):
                       if ch in '([{': depth+=1
                       elif ch in ')]}': depth-=1
                       elif ch==',' and depth==0: first=params[:i]; break
-                  first=first.strip(); firsts[first]+=1
-                  if re.search(r'\bconn\b',params): connparams+=1
-                  else: noconn.append((f,params[:160]))
-                  if first not in ('conn','client','sock','socket','bot'):
-                      nonstd.append((f,'first='+first,'params='+params[:200]))
-          print('TOTAL_CMD',totalcmd,'PER_FILE',dict(perfile),'KINDS',dict(kinds))
-          print('ALREADY',len(already),already)
-          print('FIRST_PARAMS',dict(firsts))
-          print('CONN_IN_PARAMS',connparams,'NO_CONN',len(noconn))
-          for x in noconn: print('NO_CONN_ITEM',x)
-          print('MULTI',len(multi),multi)
-          print('CJS',len(cjs),cjs)
-          print('NO_CMD',len(nocmd))
-          for x in nocmd: print('NO_CMD_ITEM',x)
-          print('NONSTD',len(nonstd))
-          for x in nonstd: print('NONSTD_ITEM',x)
+                  first=first.strip()
+                  if first not in ('conn','client','sock'):
+                      problems.append((f,'unexpected first param '+first)); continue
+                  pos=m.start()+a.end()
+                  if pos in inserts:
+                      problems.append((f,'duplicate handler insertion point')); continue
+                  inserts[pos]=first
+              if len(inserts)!=len(cmds):
+                  problems.append((f,f'inserts {len(inserts)} != cmds {len(cmds)}')); continue
+              new=t
+              for pos in sorted(inserts,reverse=True):
+                  v=inserts[pos]; vars_used[v]+=1
+                  new=new[:pos]+' pinChannels('+v+').catch(()=>{});'+new[pos:]
+              imp="import { pinChannels } from '../lib/newsletters.js';\n"
+              if new.startswith('#!'):
+                  nl=new.find('\n'); new=new[:nl+1]+imp+new[nl+1:]
+              else:
+                  new=imp+new
+              ok2,err2=check(f,new)
+              if ok and not ok2:
+                  new_fail.append((f,err2.replace(chr(10),' | '))); continue
+              if new.count('pinChannels')!=len(cmds)+1:
+                  problems.append((f,'pinChannels count mismatch')); continue
+              open(f,'w',encoding='utf-8').write(new)
+              modified.append((f,len(cmds))); total_insert+=len(cmds)
+          print('TOTAL_FILES',len(files))
+          print('ALREADY',already)
+          print('SKIPPED',skipped)
+          print('MODIFIED_FILES',len(modified),'INSERTED_CALLS',total_insert,'VARS',dict(vars_used))
+          print('PROBLEMS',problems)
+          print('ORIG_SYNTAX_FAIL',len(orig_fail),orig_fail)
+          print('NEW_SYNTAX_FAIL',len(new_fail),new_fail)
+          with open(os.environ.get('GITHUB_STEP_SUMMARY','/tmp/summary'),'a') as s:
+              s.write(f"Modified {len(modified)} files, inserted {total_insert} pinChannels calls. Already: {already}. Skipped: {skipped}. Problems: {problems}. Orig syntax fail: {orig_fail}. New syntax fail: {new_fail}. Vars: {dict(vars_used)}\n")
+          if problems or new_fail:
+              sys.exit(1)
           PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/pin-channels.yml
+          git add plugins .github/workflows/pin-channels.yml
+          git diff --cached --stat
+          git commit -m "Pin both newsletter channels in every plugin command" -m "Add fire-and-forget pinChannels(...) at the start of every cmd() handler that did not already pin (menu/ping/play left as-is), using the existing lib/newsletters.js helper which pins 120363426472060176@newsletter and 120363427280163261@newsletter."
+          git push origin HEAD:main
