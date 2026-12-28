@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ============================================
 // AHMAD MD - FAKE VOTING & ENGAGEMENT SYSTEM
 // ============================================
@@ -18,7 +19,7 @@ cmd({
     react: "🗳️",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -86,7 +87,7 @@ cmd({
     react: "📊",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -174,7 +175,7 @@ cmd({
     react: "📈",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -236,7 +237,7 @@ cmd({
     react: "👋",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -318,7 +319,7 @@ cmd({
     react: "📊",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -382,7 +383,7 @@ cmd({
     react: "📋",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -455,7 +456,7 @@ cmd({
     react: "🗳️",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {

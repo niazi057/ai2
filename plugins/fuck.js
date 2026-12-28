@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -13,7 +14,7 @@ cmd({
     filename: __filename,
     use: "🖕"                // Prefix ke saath bhi chalega
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         // Image URLs Array
         const imageUrls = [

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -11,7 +12,7 @@ cmd({
     filename: __filename
 }, async (conn, mek, m, {
     from, body, command, args, senderNumber, reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         const botOwner = conn.user.id.split(":")[0]; // Extract the bot owner's number
         if (senderNumber !== botOwner) {

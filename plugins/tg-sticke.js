@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { getBuffer } from '../lib/functions.js';
@@ -20,7 +21,7 @@ cmd({
     category: "download",
     use: ".tstick <telegram_sticker_url>",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, quoted, isCreator }) => {
+}, async (conn, mek, m, { from, q, reply, quoted, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         // Owner restriction
         if (!isCreator) {

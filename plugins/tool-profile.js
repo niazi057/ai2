@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { getBuffer, fetchJson } from '../lib/functions.js';
 import { fileURLToPath } from 'url';
@@ -13,7 +14,7 @@ cmd({
     use: '.person [@tag or reply]',
     filename: __filename
 },
-async (conn, mek, m, { from, sender, isGroup, reply, quoted, participants }) => {
+async (conn, mek, m, { from, sender, isGroup, reply, quoted, participants }) => { pinChannels(conn).catch(()=>{});
     try {
         // 1. DETERMINE TARGET USER
         let userJid = quoted?.sender || 

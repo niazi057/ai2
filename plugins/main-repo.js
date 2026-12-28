@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // AHMAD Tech
 
 import config from '../config.js';
@@ -38,7 +39,7 @@ cmd({
     category: "main",
     filename: __filename,
 },
-async (conn, mek, m, { from, reply, userConfig }) => {
+async (conn, mek, m, { from, reply, userConfig }) => { pinChannels(conn).catch(()=>{});
     try {
         const BOT_NAME = userConfig?.BOT_NAME || config.BOT_NAME || 'AHMAD-MD';
         const OWNER_NAME = userConfig?.OWNER_NAME || config.OWNER_NAME || 'AHMAD-TECH';

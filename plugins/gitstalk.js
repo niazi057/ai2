@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
@@ -12,7 +13,7 @@ cmd({
     react: "🖥️",
     filename: __filename
 },
-async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, senderNumber, botNumber2, botNumber, pushname, isMe, isOwner, groupMetadata, groupName, participants, groupAdmins, isBotAdmins, isAdmins, reply }) => {
+async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, senderNumber, botNumber2, botNumber, pushname, isMe, isOwner, groupMetadata, groupName, participants, groupAdmins, isBotAdmins, isAdmins, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const username = args[0];
         if (!username) {

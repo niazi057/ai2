@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
 import path from 'path';
@@ -134,7 +135,7 @@ patternLoop.forEach((ptrn) => {
         react: "⚡",
         filename: __filename
     },
-    async (conn, mek, m, { from, reply }) => {
+    async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
         try {
             // Pattern se song number nikaalo
             // Example: "hayasong10" -> "10" | "hayasong" -> default 1

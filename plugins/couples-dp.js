@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import axios from "axios";
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
   category: "utility",
   use: ".cpp",
   filename: __filename
-}, async (conn, m, store, { from, args, reply }) => {
+}, async (conn, m, store, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     // Send fetching message
     await reply("*💫 Fetching Couples Profile Pictures...*");

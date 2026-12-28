@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
     react: "📰",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const apiKey="0f2c43ab11324578a7b1709651736382";
         const response = await axios.get(`https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`);

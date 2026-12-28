@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 
@@ -50,7 +51,7 @@ function makeAICommand({ pattern, platform, alias = [], desc, react = '🤖' }) 
         category: 'ai',
         react,
         filename: import.meta.url
-    }, async (conn, mek, m, { from, reply, text }) => {
+    }, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
         try {
             if (!text) {
                 return reply(
@@ -231,7 +232,7 @@ cmd({
     category: 'ai',
     react: '📋',
     filename: import.meta.url
-}, async (conn, mek, m, { from, reply }) => {
+}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     const lines = AI_LIST.map(ai => `• .${ai.pattern} — ${ai.desc}`).join('\n');
 
     const out =

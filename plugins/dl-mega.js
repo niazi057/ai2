@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { File } from 'megajs';
 import fs from 'fs';
@@ -16,7 +17,7 @@ cmd({
     use: '.megadl <mega file link>',
     filename: __filename
 },
-async (conn, mek, m, { from, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return reply("📦 Please provide a Mega.nz file link.\n\nExample: `.megadl https://mega.nz/file/xxxx#key`");
 

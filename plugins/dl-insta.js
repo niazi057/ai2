@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import config from '../config.js';
@@ -19,7 +20,7 @@ cmd({
     category: "download",
     use: ".igdl <Instagram URL>",
     filename: import.meta.url
-}, async (conn, mek, m, { from, reply, args, q }) => {
+}, async (conn, mek, m, { from, reply, args, q }) => { pinChannels(conn).catch(()=>{});
     try {
         const url = q || m.quoted?.text;
         if (!url || !url.includes("instagram.com")) {

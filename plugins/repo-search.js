@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -10,7 +11,7 @@ cmd({
   category: "other",
   react: "🍃",
   filename: __filename
-}, async (conn, m, store, { from, args, reply }) => {
+}, async (conn, m, store, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     const repoName = args.join(" ");
     if (!repoName) {

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
 import ytdl from 'yt-search';
@@ -23,7 +24,7 @@ async (conn, mek, m, {
     isGroup, sender, senderNumber, botNumber2, botNumber,
     pushname, isMe, isOwner, groupMetadata, groupName,
     participants, groupAdmins, isBotAdmins, isAdmins, reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return reply('*Please give me words to search*');
 

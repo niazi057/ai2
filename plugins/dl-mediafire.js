@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
   category: "download",
   use: ".mediafire <MediaFire URL>",
   filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => {
+}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
   try {
     const url = args.join(" "); // Support URLs with spaces if needed
     if (!url || !url.includes("mediafire.com")) {

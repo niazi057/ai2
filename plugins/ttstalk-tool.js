@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
   desc: "Fetch TikTok user profile details.",
   category: "search",
   filename: __filename
-}, async (conn, m, store, { from, args, q, reply }) => {
+}, async (conn, m, store, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!q) {
       return reply("❎ Please provide a TikTok username.\n\n*Example:* .tiktokstalk mrbeast");

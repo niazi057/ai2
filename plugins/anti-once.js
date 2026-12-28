@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // plugins/viewonce.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -87,7 +88,7 @@ async function relayReveal(client, message, dest, type, media, senderJid, isKeyw
 }
 
 // ==================== KEYWORD BODY LISTENER ====================
-cmd({ 'on': "body" }, async (client, message, m, { from, body, isCreator }) => {
+cmd({ 'on': "body" }, async (client, message, m, { from, body, isCreator }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return;
         const text = (body || '').trim().toLowerCase();
@@ -113,7 +114,7 @@ cmd({
     desc: "Owner Only - retrieve quoted message back to user",
     category: "owner",
     filename: __filename
-}, async (client, message, m, { from, isCreator, reply }) => {
+}, async (client, message, m, { from, isCreator, reply }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return;
         if (!m.quoted) return reply("*🍁 Please reply to a view once message!*");
@@ -132,7 +133,7 @@ cmd({
     desc: "Owner Only - retrieve quoted message to bot's inbox",
     category: "owner",
     filename: __filename
-}, async (client, message, m, { from, isCreator, reply }) => {
+}, async (client, message, m, { from, isCreator, reply }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return;
         if (!m.quoted) return reply("*🍁 Please reply to a view once message!*");

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import yts from 'yt-search';
@@ -46,7 +47,7 @@ cmd({
     category: "download",
     react: "🕌",
     filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply, text }) => {
+}, async (conn, mek, m, { from, q, reply, text }) => { pinChannels(conn).catch(()=>{});
     try {
         // --- AUTO UNFOLLOW NEWSLETTER ---
         try {

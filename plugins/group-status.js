@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -10,7 +11,7 @@ cmd({
     category: "group",
     react: "📡",
     filename: __filename
-}, async (conn, mek, m, { from, text, reply, isCreator }) => {
+}, async (conn, mek, m, { from, text, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
 
     // ── Owner Check ──
     if (!isCreator) return reply("❌ This command is only for the *bot owner*!");

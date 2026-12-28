@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -98,7 +99,7 @@ cmd({
     category: "download",
     use: ".fb <Facebook video URL>",
     filename: __filename
-}, async (conn, mek, m, { from, reply, q, args }) => {
+}, async (conn, mek, m, { from, reply, q, args }) => { pinChannels(conn).catch(()=>{});
     try {
         const fbUrl = q || args[0] || m.quoted?.text;
         if (!fbUrl || !fbUrl.includes("facebook.com")) {

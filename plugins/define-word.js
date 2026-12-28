@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
     category: "utility",
     filename: __filename
 },
-async (conn, mek, m, { from, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return reply("Please provide a word to define.\n\n📌 *Usage:* .define [word]");
 

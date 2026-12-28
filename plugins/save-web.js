@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import fs from 'fs';
@@ -14,7 +15,7 @@ cmd({
     category: "tools",
     react: "🌐",
     filename: __filename
-}, async (conn, mek, m, { from, reply, text }) => {
+}, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!text) return reply('❌ Please provide a URL\n\n*Example:* .saveweb https://google.com');
 

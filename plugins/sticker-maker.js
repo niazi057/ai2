@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import config from '../config.js';
 import { cmd } from '../command.js';
@@ -41,7 +42,7 @@ cmd({
     category: "download",
     use: ".tstick <telegram_sticker_url>",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, isCreator }) => {
+}, async (conn, mek, m, { from, q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await reply("📛 This is an owner command.");
@@ -185,7 +186,7 @@ cmd({
     react: "⚡",
     use: '<reply media> | <pack name>',
     filename: __filename,
-}, async (conn, mek, m, { quoted, args, q, reply, from }) => {
+}, async (conn, mek, m, { quoted, args, q, reply, from }) => { pinChannels(conn).catch(()=>{});
     if (!mek.quoted) return reply(`*Reply to any Image, Video, GIF, or Sticker*`);
     let mime = mek.quoted.mtype;
     // 🔥 FIX: Sirf aap ka naam — user input ignore
@@ -235,7 +236,7 @@ cmd({
     category: "tools",
     use: ".attp HI",
     filename: __filename,
-}, async (conn, mek, m, { args, reply }) => {
+}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!args[0]) return reply("*Please provide text!*");
         const gifBuffer = await StickerMaker.fetchGif(`https://api-fix.onrender.com/api/maker/attp?text=${encodeURIComponent(args[0])}`);
@@ -539,7 +540,7 @@ cmd({
     category: "tools",
     use: "<reply media> | pack name",
     filename: __filename
-}, async (conn, mek, m, { from, sender, reply, text, userConfig }) => {
+}, async (conn, mek, m, { from, sender, reply, text, userConfig }) => { pinChannels(conn).catch(()=>{});
     const key = `${from}:${sender || from}`;
     const arg = (text || '').trim();
     const cmdText = (config.PREFIX || '.') + 'audiosticker';

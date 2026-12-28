@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // plugins/msg.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -11,7 +12,7 @@ cmd({
     desc: "msg text messages multiple times",
     category: "owner",
     filename: __filename
-}, async (client, message, match, { isCreator, reply, from, q }) => {
+}, async (client, message, match, { isCreator, reply, from, q }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return await reply("*📛 Owner Only Command*");
         

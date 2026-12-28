@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -44,7 +45,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url1 },
@@ -65,7 +66,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url2 },
@@ -86,7 +87,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url3 },
@@ -107,7 +108,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url4 },
@@ -128,7 +129,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url5 },
@@ -149,7 +150,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url6 },
@@ -170,7 +171,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url7 },
@@ -191,7 +192,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url8 },
@@ -212,7 +213,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url9 },
@@ -233,7 +234,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url10 },
@@ -254,7 +255,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url11 },
@@ -275,7 +276,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url12 },
@@ -296,7 +297,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url13 },
@@ -317,7 +318,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url14 },
@@ -338,7 +339,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url15 },
@@ -359,7 +360,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url16 },
@@ -380,7 +381,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url17 },
@@ -401,7 +402,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url18 },
@@ -422,7 +423,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url19 },
@@ -443,7 +444,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url20 },
@@ -464,7 +465,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url21 },
@@ -485,7 +486,7 @@ cmd({
     react: "🌸",
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(from, {
             image: { url: girlDpUrls.url22 },

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -16,7 +17,7 @@ cmd({
 async (conn, mek, m, {
   from, q, isGroup, isCreator, isAdmins,
   participants, reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
   try {
     const isUrl = (url) => {
       return /https?:\/\/(www\.)?[\w\-@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([\w\-@:%_\+.~#?&//=]*)/.test(url);

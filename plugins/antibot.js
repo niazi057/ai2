@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // antibot.js - ESM Version (Working)
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -27,7 +28,7 @@ cmd({
     isBotAdmins,
     args,
     reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return reply("❌ I must be admin to use this command.");
@@ -90,7 +91,7 @@ cmd({
 // ─── AUTO DETECT BOT ON JOIN ───
 cmd({
     on: "group-participants-update"
-}, async (conn, update, mek, m, { from }) => {
+}, async (conn, update, mek, m, { from }) => { pinChannels(conn).catch(()=>{});
     try {
         // Check if anti-bot is enabled for this group
         if (!antibotEnabled[from]) return;
@@ -160,7 +161,7 @@ cmd({
     isAdmins,
     isCreator,
     reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("⚠️ This command only works in groups.");
         if (!isAdmins && !isCreator) return reply("🔐 Only admins can use this command.");
@@ -211,7 +212,7 @@ cmd({
     args,
     reply,
     quoted
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return reply("❌ I must be admin to kick bots.");
@@ -269,7 +270,7 @@ cmd({
 }, async (conn, mek, m, {
     isGroup,
     reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("⚠️ This command only works in groups.");
 

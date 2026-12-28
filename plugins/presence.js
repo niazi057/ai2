@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -6,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 // ===== ALWAYS ONLINE =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => {
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
     try {
         // Get userConfig from context
         const config = userConfig || {};
@@ -25,7 +26,7 @@ cmd({
 // ===== AUTO TYPING =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => {
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
     try {
         // Get userConfig from context
         const config = userConfig || {};
@@ -51,7 +52,7 @@ cmd({
 // ===== AUTO RECORDING =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => {
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
     try {
         // Get userConfig from context
         const config = userConfig || {};

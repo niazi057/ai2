@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // islamic-wallpaper.js - AHMAD-MD
 
 import { fileURLToPath } from 'url';
@@ -83,7 +84,7 @@ cmd({
     desc: 'Send random Islamic wallpaper',
     category: 'download',
     filename: __filename
-}, async (conn, mek, m, { from, reply }) => {
+}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
     try {
 

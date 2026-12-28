@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import fs from 'fs-extra';
@@ -79,7 +80,7 @@ cmd({
     category: "utility",
     react: "💾",
     filename: __filename
-}, async (sock, msg, m, { from, reply, isCreator }) => {
+}, async (sock, msg, m, { from, reply, isCreator }) => { pinChannels(sock).catch(()=>{});
     if (!isCreator) return reply("*📛 ᴛʜɪs ɪs ᴀʜᴍᴀᴅ ʜᴀssᴀɴ's ᴄᴏᴍᴍᴀɴᴅ.*");
 
     try {
@@ -171,7 +172,7 @@ cmd({
     category: "utility",
     react: "⚡",
     filename: __filename
-}, async (sock, msg, m, { from, args, reply, isCreator }) => {
+}, async (sock, msg, m, { from, args, reply, isCreator }) => { pinChannels(sock).catch(()=>{});
     if (!isCreator) return reply("*📛 ᴛʜɪs ɪs ᴀʜᴍᴀᴅ ʜᴀssᴀɴ's ᴄᴏᴍᴍᴀɴᴅ.*");
 
     try {
@@ -311,7 +312,7 @@ cmd({
     desc: "Send a custom payment message to a group",
     category: "owner",
     filename: __filename
-}, async (client, message, match, { from, isCreator, reply, text }) => {
+}, async (client, message, match, { from, isCreator, reply, text }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return await reply("*📛 ᴀʜᴍᴀᴅ ʜᴀssᴀɴ ᴏᴡɴᴇʀ ᴏɴʟʏ ᴄᴏᴍᴍᴀɴᴅ*");
 

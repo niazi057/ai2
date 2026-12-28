@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from '../command.js';
 import axios from 'axios';
@@ -14,7 +15,7 @@ cmd({
   category: "utility",
   use: ".videourl [reply to video]",
   filename: __filename
-}, async (conn, mek, m, { from, reply, quoted }) => {
+}, async (conn, mek, m, { from, reply, quoted }) => { pinChannels(conn).catch(()=>{});
   try {
     const quotedMsg = m.quoted || m;
     const mimeType = (quotedMsg.msg || quotedMsg).mimetype || '';

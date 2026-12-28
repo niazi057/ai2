@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ============================================
 // AHMAD MD - ALL HACK COMMANDS (FIXED WITH AUDIO)
 // ============================================
@@ -18,7 +19,7 @@ cmd({
     react: "💻",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -79,7 +80,7 @@ cmd({
     react: "📱",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -140,7 +141,7 @@ cmd({
     react: "📸",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -200,7 +201,7 @@ cmd({
     react: "📘",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -260,7 +261,7 @@ cmd({
     react: "🕵️",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -320,7 +321,7 @@ cmd({
     react: "👻",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -379,7 +380,7 @@ cmd({
     react: "🎂",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -437,7 +438,7 @@ cmd({
     react: "🌧️",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -499,7 +500,7 @@ cmd({
     react: "🦠",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {
@@ -552,7 +553,7 @@ cmd({
     react: "💀",
     category: "hack",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return await conn.sendMessage(from, {

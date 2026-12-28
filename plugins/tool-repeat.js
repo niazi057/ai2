@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // XD 
 
 import config from '../config.js';
@@ -13,7 +14,7 @@ cmd({
   react: "🔁",
   filename: __filename
 },
-async (conn, mek, m, { from, reply, isCreator, q }) => {
+async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
   if (!isCreator) return reply('🚫 *Owner only command!*');
 
   try {

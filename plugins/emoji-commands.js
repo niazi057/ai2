@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ============================================
 // AHMAD MD - UNIQUE FUN COMMANDS
 // ============================================
@@ -18,7 +19,7 @@ cmd({
     react: "🌧️",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -66,7 +67,7 @@ cmd({
     react: "⚔️",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -116,7 +117,7 @@ cmd({
     react: "🧩",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -160,7 +161,7 @@ cmd({
     react: "📖",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -198,7 +199,7 @@ cmd({
     react: "🔄",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
         if (!q) return reply("❌ Please provide text to transform.\nExample: .transform Hello World");
@@ -252,7 +253,7 @@ cmd({
     react: "💃",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -302,7 +303,7 @@ cmd({
     react: "🏁",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, q }) => {
+}, async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -354,7 +355,7 @@ cmd({
     react: "🌤️",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 
@@ -398,7 +399,7 @@ cmd({
     react: "🎨",
     category: "fun",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator }) => {
+}, async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return;
 

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 
@@ -32,7 +33,7 @@ cmd({
     category: 'ai',
     react: '🤖',
     filename: import.meta.url
-}, async (conn, mek, m, { from, reply, text }) => {
+}, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!text) {
             return reply(

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -10,7 +11,7 @@ cmd({
   category: "group",
   react: "⚔️",
   filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply, botNumber }) => {
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply, botNumber }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return await reply("⚠️ This command only works in groups.");
     if (!isBotAdmins) return await reply("❌ I must be admin to use this command.");

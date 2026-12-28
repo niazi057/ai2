@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import { spawn } from 'child_process';
@@ -110,7 +111,7 @@ cmd({
     react: "🎙️",
     filename: __filename
 },
-async (conn, mek, m, { from }) => {
+async (conn, mek, m, { from }) => { pinChannels(conn).catch(()=>{});
     try {
         await sendVoice(conn, mek, from, VOICE_GURBAT);
     } catch (e) {
@@ -129,7 +130,7 @@ cmd({
     react: "🎙️",
     filename: __filename
 },
-async (conn, mek, m, { from }) => {
+async (conn, mek, m, { from }) => { pinChannels(conn).catch(()=>{});
     try {
         await sendVoice(conn, mek, from, VOICE_GARIB);
     } catch (e) {

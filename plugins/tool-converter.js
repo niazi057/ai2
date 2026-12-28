@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import * as converter from '../lib/converter.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     category: 'utility',
     react: '🖼️',
     filename: __filename
-}, async (client, match, message, { from }) => {
+}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
     if (!message.quoted) {
         return await client.sendMessage(from, {
             text: "✨ *Sticker Converter*\n\nPlease reply to a sticker message\n\nExample: `.convert` (reply to sticker)"
@@ -57,7 +58,7 @@ cmd({
     category: 'audio',
     react: '🎵',
     filename: __filename
-}, async (client, match, message, { from }) => {
+}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
     try {
         if (!match.quoted) {
             return await client.sendMessage(from, {
@@ -109,7 +110,7 @@ cmd({
     category: 'audio',
     react: '🎙️',
     filename: __filename
-}, async (client, match, message, { from }) => {
+}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
     if (!match.quoted) {
         return await client.sendMessage(from, {
             text: "*🗣️ Please reply to a video/audio message*"

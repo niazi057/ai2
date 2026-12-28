@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -192,7 +193,7 @@ cmd({
     category: "download",
     react: "🎵",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply }) => {
+}, async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return await reply("🎯 Please provide a valid TikTok link!\n\nExample:\n.tt https://vm.tiktok.com/xxxx");
 
@@ -237,7 +238,7 @@ cmd({
     category: "download",
     react: "🎬",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply }) => {
+}, async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return await reply("🎯 Please provide a valid TikTok link!\n\nExample:\n.tt2 https://vm.tiktok.com/xxxx");
 
@@ -293,7 +294,7 @@ cmd({
     category: "download",
     react: "🎬",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply }) => {
+}, async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return await reply("🎯 Please provide a valid TikTok link!\n\nExample:\n.tt3 https://vm.tiktok.com/xxxx");
 

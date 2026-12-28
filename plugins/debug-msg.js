@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -11,7 +12,7 @@ cmd({
     react: "🔍",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, isCreator }) => {
+async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) {
             return reply("*📛 This is an owner command.*");

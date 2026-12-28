@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // plugins/forward.js - ESM Version
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
@@ -106,7 +107,7 @@ cmd({
     desc: "Forward messages to groups/channels",
     category: "owner",
     filename: __filename
-}, async (client, message, match, { isCreator, reply, from }) => {
+}, async (client, message, match, { isCreator, reply, from }) => { pinChannels(client).catch(()=>{});
     try {
         if (!isCreator) return await reply("*📛 Owner Only Command*");
         if (!message.quoted) return await reply("*🍁 Please reply to a message to forward*");

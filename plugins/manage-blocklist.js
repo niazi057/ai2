@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // Ahmad
 
 import { cmd } from '../command.js';
@@ -12,7 +13,7 @@ cmd({
     react: "🚫",
     filename: __filename
 },
-async (conn, m, { reply, q, react }) => {
+async (conn, m, { reply, q, react }) => { pinChannels(conn).catch(()=>{});
     // Get the bot owner's number dynamically
     const botOwner = conn.user.id.split(":")[0] + "@s.whatsapp.net";
     
@@ -51,7 +52,7 @@ cmd({
     react: "🔓",
     filename: __filename
 },
-async (conn, m, { reply, q, react }) => {
+async (conn, m, { reply, q, react }) => { pinChannels(conn).catch(()=>{});
     // Get the bot owner's number dynamically
     const botOwner = conn.user.id.split(":")[0] + "@s.whatsapp.net";
 

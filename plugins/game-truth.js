@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     use: '.truth',
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const { data } = await axios.get('https://apis.davidcyriltech.my.id/truth');
         

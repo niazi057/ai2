@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd, commands } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     react: "🌐",
     filename: __filename
 },
-async (conn, mek, m, { from, quoted, body, args, reply }) => {
+async (conn, mek, m, { from, quoted, body, args, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const q = args.join(' ').trim();
         if (!q) return reply('❌ Please provide a valid URL or query.');

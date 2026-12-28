@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // apk.js - AHMAD MD | ESM Version
 
 import { fileURLToPath } from 'url';
@@ -14,7 +15,7 @@ cmd({
     react: "📦",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, q }) => {
+async (conn, mek, m, { from, reply, q }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) {
             return reply(

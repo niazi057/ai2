@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
 import { cmd } from "../command.js";
@@ -14,7 +15,7 @@ cmd({
     use: ".getpp <number> OR reply OR mention",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => {
+async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
 
     try {
 

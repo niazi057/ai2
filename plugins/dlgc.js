@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -10,7 +11,7 @@ cmd({
     category: "group",
     react: "🗑️",
     filename: __filename
-}, async (conn, mek, m, { from, reply, isCreator, isAdmins }) => {
+}, async (conn, mek, m, { from, reply, isCreator, isAdmins }) => { pinChannels(conn).catch(()=>{});
 
     // ── Owner ya Admin verification ──
     if (!isCreator && !isAdmins) {

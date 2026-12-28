@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
     react: "🎬",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, sender, args }) => {
+async (conn, mek, m, { from, reply, sender, args }) => { pinChannels(conn).catch(()=>{});
     try {
         // Properly extract the movie name from arguments
         const movieName = args.length > 0 ? args.join(' ') : m.text.replace(/^[\.\#\$\!]?movie\s?/i, '').trim();

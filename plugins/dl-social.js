@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from "../command.js";
 import fetch from 'node-fetch';
@@ -14,7 +15,7 @@ cmd({
     category: "download",
     use: ".ttmp3 <TikTok URL>",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args, q }) => {
+}, async (conn, mek, m, { from, reply, args, q }) => { pinChannels(conn).catch(()=>{});
     try {
         const url = q || m.quoted?.text;
         if (!url || !url.includes("tiktok.com")) {
@@ -69,7 +70,7 @@ cmd({
     category: "download",
     use: ".igmp3 <Instagram URL>",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args, q }) => {
+}, async (conn, mek, m, { from, reply, args, q }) => { pinChannels(conn).catch(()=>{});
     try {
         const url = q || m.quoted?.text;
         if (!url || !url.includes("instagram.com")) {

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -16,7 +17,7 @@ cmd({
     isCreator,
     isGroup,
     reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
     try {
         // Check if it's a group
         if (!isGroup) return reply('❌ This command can only be used in groups!');

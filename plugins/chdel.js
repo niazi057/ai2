@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -19,7 +20,7 @@ cmd({
     category: "channel",
     react: "🔬",
     filename: __filename
-}, async (conn, mek, m, { isCreator, args, reply }) => {
+}, async (conn, mek, m, { isCreator, args, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isCreator) return reply('❌ Only the bot creator can use this command!');
 

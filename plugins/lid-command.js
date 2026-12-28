@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // AHMAD-MD
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -43,7 +44,7 @@ cmd({
   args,
   q,
   reply
-}) => {
+}) => { pinChannels(conn).catch(()=>{});
   try {
     if (!q) return reply("❎ Please provide a WhatsApp Channel link.\n\n*Example:* .cinfo https://whatsapp.com/channel/123456789");
 

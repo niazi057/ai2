@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // plugins/ahmad.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd, commands } from '../command.js';
@@ -255,7 +256,7 @@ cmd({
     pushname,
     sanitizedNumber,
     updateUserConfig
-}) => {
+}) => { pinChannels(client).catch(()=>{});
     try {
         const originalBody = body.trim();
         

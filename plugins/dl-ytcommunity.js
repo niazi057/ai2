@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     react: "🎥",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply, react }) => {
+async (conn, mek, m, { from, args, q, reply, react }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return reply("Please provide a YouTube community post URL.\nExample: `.ytpost <url>`");
 

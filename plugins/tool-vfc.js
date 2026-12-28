@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import fs from 'fs';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
@@ -14,7 +15,7 @@ cmd({
     desc: 'gc vcard',
     category: 'tools',
     filename: __filename
-}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, isGroup, sender, senderNumber, botNumber2, botNumber, pushname, isMe, isOwner, groupMetadata, groupName, participants, groupAdmins, isBotAdmins, isAdmins, reply }) => {
+}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, isGroup, sender, senderNumber, botNumber2, botNumber, pushname, isMe, isOwner, groupMetadata, groupName, participants, groupAdmins, isBotAdmins, isAdmins, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("This command is for groups only.");
         if (!isOwner) return reply("*_This command is for the owner only_*");

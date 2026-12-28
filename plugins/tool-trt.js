@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
@@ -14,7 +15,7 @@ cmd({
     category: "other",
     filename: __filename
 },
-async (conn, mek, m, { from, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const args = q.split(' ');
         if (args.length < 2) return reply("❗ Please provide a language code and text. Usage: .translate [language code] [text]");

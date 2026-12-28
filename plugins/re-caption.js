@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -10,7 +11,7 @@ cmd({
   desc: "Add or change caption of media/document",
   category: "utility",
   filename: __filename
-}, async (client, message, match, { from }) => {
+}, async (client, message, match, { from }) => { pinChannels(client).catch(()=>{});
   try {
     if (!message.quoted) {
       return await client.sendMessage(from, {

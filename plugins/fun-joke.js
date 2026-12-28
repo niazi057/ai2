@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { sleep } from '../lib/functions.js';
 import { cmd, commands } from "../command.js";
@@ -11,7 +12,7 @@ cmd({
   react: "🤣",
   category: "fun",
   filename: __filename
-}, async (conn, m, store, { reply }) => {
+}, async (conn, m, store, { reply }) => { pinChannels(conn).catch(()=>{});
   try {
     const response = await axios.get("https://official-joke-api.appspot.com/random_joke");
     const joke = response.data;

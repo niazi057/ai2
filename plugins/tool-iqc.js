@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 /// ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from '../command.js';
 import axios from 'axios';
@@ -12,7 +13,7 @@ cmd({
     category: "other",
     react: "🦇",
     filename: __filename
-}, async (conn, mek, m, { from, reply, text }) => {
+}, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!text) {
             return reply("❌ Please provide text\nExample: .iqc Hello World");

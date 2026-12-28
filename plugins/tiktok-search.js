@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
 import { cmd } from "../command.js";
@@ -14,7 +15,7 @@ cmd({
     category: 'download',
     use: ".tiktoksearch <query>",
     filename: __filename
-}, async (conn, mek, m, { reply, args, from }) => {
+}, async (conn, mek, m, { reply, args, from }) => { pinChannels(conn).catch(()=>{});
     try {
         const query = args.join(" ");
         if (!query) {
@@ -88,7 +89,7 @@ cmd({
     category: "download",
     filename: __filename
 },
-async (conn, mek, m, { from, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q) return await reply("❌ *Please provide a search query!*\n\nExample: `.tiktoksearch trending songs`");
 

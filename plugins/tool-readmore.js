@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -11,7 +12,7 @@ cmd({
   use: ".readmore <your text>",
   react: "📝",
   filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => {
+}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!args[0]) return reply("❌ Please provide text!\nExample: .readmore Hello world");
 

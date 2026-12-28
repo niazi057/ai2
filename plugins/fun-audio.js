@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -13,7 +14,7 @@ cmd({
     react: "🎧",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, react }) => {
+async (conn, mek, m, { from, reply, react }) => { pinChannels(conn).catch(()=>{});
     try {
         await conn.sendMessage(
             from,

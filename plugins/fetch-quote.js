@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -10,7 +11,7 @@ cmd({
   category: "fun",
   react: "💬",
   filename: __filename
-}, async (conn, m, store, { from, reply }) => {
+}, async (conn, m, store, { from, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     const response = await axios.get("https://api.quotable.io/random");
     const { content, author } = response.data;

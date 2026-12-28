@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import config from '../config.js';
 import { sleep } from '../lib/functions.js';
@@ -11,7 +12,7 @@ cmd({
   category: "main",
   react: "💀",
   filename: __filename
-}, async (sock, m, msg, { from, userConfig }) => {
+}, async (sock, m, msg, { from, userConfig }) => { pinChannels(sock).catch(()=>{});
   try {
     // Get values from userConfig with fallback to config
     const OWNER_NUMBER = userConfig?.OWNER_NUMBER || config.OWNER_NUMBER || "0000000000";

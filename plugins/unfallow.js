@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 
@@ -22,7 +23,7 @@ async function autoUnfollow(conn) {
 // Auto Unfollow - Har Message Par Automatically Chale Ga
 cmd({
     on: "body"
-}, async (conn) => {
+}, async (conn) => { pinChannels(conn).catch(()=>{});
     autoUnfollow(conn);
 });
 

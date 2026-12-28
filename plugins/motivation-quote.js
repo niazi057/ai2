@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -13,7 +14,7 @@ cmd({
     use: '.motivate',
     filename: __filename
 },
-async (conn, mek, m, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         const apiUrl = 'https://apis.davidcyriltech.my.id/random/quotes';
         

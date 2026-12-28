@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 // 🔍 Command: playstore / ps / appsearch
 // 📁 Category: utility
@@ -17,7 +18,7 @@ cmd({
   react: "📱",
   use: ".playstore <app name>",
   filename: __filename
-}, async (conn, mek, m, { from, args, reply }) => {
+}, async (conn, mek, m, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!args[0]) return reply("📍 Please provide an app name.\n\nExample: *.playstore Free Fire*");
 

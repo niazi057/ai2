@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { sleep } from '../lib/functions.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     react: "🚬",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, isCreator }) => {
+async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         // Owner restriction check - only creator can use
         if (!isCreator) {
@@ -75,7 +76,7 @@ cmd({
     react: "☕",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, isCreator }) => {
+async (conn, mek, m, { from, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         // Owner restriction check
         if (!isCreator) {

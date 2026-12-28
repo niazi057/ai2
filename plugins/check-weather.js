@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     use: '.weather <city>',
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => {
+async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!args[0]) return reply("❌ Please provide a city name\nExample: .weather London");
         

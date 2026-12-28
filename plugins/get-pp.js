@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // plugins/getpp.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -13,7 +14,7 @@ cmd({
     category: "other",
     use: ".getpp <phone number> OR reply to a message OR mention someone",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => {
+}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
     try {
         let targetJid = null;
 

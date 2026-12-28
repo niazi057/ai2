@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import FormData from 'form-data';
 import fs from 'fs';
@@ -16,7 +17,7 @@ cmd({
   category: "utility",
   use: ".findsong [reply to audio/video]",
   filename: __filename
-}, async (client, message, args, { reply, quoted }) => {  // ← FIXED: Added args parameter
+}, async (client, message, args, { reply, quoted }) => { pinChannels(client).catch(()=>{});  // ← FIXED: Added args parameter
   try {
     // Check if quoted message exists and has media
     const quotedMsg = quoted || message;

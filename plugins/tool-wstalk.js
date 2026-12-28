@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     react: "🔍",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => {
+async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
     try {
         // Check if URL is provided
         if (!args) return reply("❌ Please provide a WhatsApp channel URL\nExample: .wstalk https://whatsapp.com/channel/0029VatOy2EAzNc2WcShQw1j");

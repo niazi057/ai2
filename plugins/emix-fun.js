@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import axios from "axios";
 import { getBuffer } from "../lib/functions.js";
@@ -29,7 +30,7 @@ cmd({
     react: "😃",
     use: ".emix 😂,🙂",
     filename: __filename,
-}, async (conn, mek, m, { args, q, reply }) => {
+}, async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!q.includes(",")) {
             return reply("❌ *Usage:* .emix 😂,🙂\n_Send two emojis separated by a comma._");

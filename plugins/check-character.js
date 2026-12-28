@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { sleep } from '../lib/functions.js';
 import { cmd, commands } from "../command.js";
@@ -13,7 +14,7 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { from, isGroup, text, reply }) => {
+async (conn, mek, m, { from, isGroup, text, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         // Ensure the command is used in a group
         if (!isGroup) {

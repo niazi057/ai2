@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
   category: "tools",
   filename: __filename,
   use: ".npm <package-name>"
-}, async (conn, mek, msg, { from, args, reply }) => {
+}, async (conn, mek, msg, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     // Check if a package name is provided
     if (!args.length) {

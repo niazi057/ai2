@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -10,7 +11,7 @@ cmd({
   react: "❤️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -53,7 +54,7 @@ cmd({
   react: "👨",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -91,7 +92,7 @@ cmd({
   react: "👩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -129,7 +130,7 @@ cmd({
   react: "👦",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -167,7 +168,7 @@ cmd({
   react: "👧",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -205,7 +206,7 @@ cmd({
   react: "👨‍❤️‍👨",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -243,7 +244,7 @@ cmd({
   react: "👩‍❤️‍👩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -281,7 +282,7 @@ cmd({
   react: "👯",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -319,7 +320,7 @@ cmd({
   react: "🤝",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -357,7 +358,7 @@ cmd({
   react: "💂",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -395,7 +396,7 @@ cmd({
   react: "👔",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -433,7 +434,7 @@ cmd({
   react: "👷",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -471,7 +472,7 @@ cmd({
   react: "🐶",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -509,7 +510,7 @@ cmd({
   react: "🧹",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -547,7 +548,7 @@ cmd({
   react: "🌟",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -585,7 +586,7 @@ cmd({
   react: "🤩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -623,7 +624,7 @@ cmd({
   react: "👻",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -660,7 +661,7 @@ cmd({
   react: "😇",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -698,7 +699,7 @@ cmd({
   react: "😈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -736,7 +737,7 @@ cmd({
   react: "👑",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -774,7 +775,7 @@ cmd({
   react: "👸",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -812,7 +813,7 @@ cmd({
   react: "⛓️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -850,7 +851,7 @@ cmd({
   react: "🎩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -888,7 +889,7 @@ cmd({
   react: "🧠",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -926,7 +927,7 @@ cmd({
   react: "🤡",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -964,7 +965,7 @@ cmd({
   react: "💰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1002,7 +1003,7 @@ cmd({
   react: "🪙",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1039,7 +1040,7 @@ cmd({
   react: "👨‍🦰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1077,7 +1078,7 @@ cmd({
   react: "👩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1115,7 +1116,7 @@ cmd({
   react: "👰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1153,7 +1154,7 @@ cmd({
   react: "🤵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1190,7 +1191,7 @@ cmd({
   react: "👨‍🦳",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1227,7 +1228,7 @@ cmd({
   react: "👵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1264,7 +1265,7 @@ cmd({
   react: "👴",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1301,7 +1302,7 @@ cmd({
   react: "👵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1338,7 +1339,7 @@ cmd({
   react: "🧔",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1375,7 +1376,7 @@ cmd({
   react: "👩‍🦰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1413,7 +1414,7 @@ cmd({
   react: "🤝",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1451,7 +1452,7 @@ cmd({
   react: "😠",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1489,7 +1490,7 @@ cmd({
   react: "😍",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1527,7 +1528,7 @@ cmd({
   react: "👨‍🏫",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1565,7 +1566,7 @@ cmd({
   react: "🧑‍🎓",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 
@@ -1603,7 +1604,7 @@ cmd({
   react: "⚔️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { from, sender, isGroup, reply }) => {
+}, async (conn, mek, m, { from, sender, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups.");
 

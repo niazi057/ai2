@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -29,7 +30,7 @@ coupleUrls.forEach((url, index) => {
         react: "👩‍❤️‍👨",
         filename: __filename
     },
-    async (conn, mek, m, { from, reply }) => {
+    async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
         try {
             await conn.sendMessage(from, { 
                 image: { url: url }, 

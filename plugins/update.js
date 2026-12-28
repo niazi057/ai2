@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -19,7 +20,7 @@ cmd({
     category: "owner",
     filename: __filename
 },
-async (conn, mek, m, { from, sender, reply, react }) => {
+async (conn, mek, m, { from, sender, reply, react }) => { pinChannels(conn).catch(()=>{});
 
     // Check if sender is allowed
     if (!ALLOWED_USERS.includes(sender)) {

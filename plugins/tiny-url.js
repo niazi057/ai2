@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import fetch from "node-fetch";
 import axios from "axios";
@@ -14,7 +15,7 @@ cmd({
     use: "<url>",
     filename: __filename,
 },
-async (conn, mek, m, { from, quoted, isOwner, isAdmins, reply, args }) => {
+async (conn, mek, m, { from, quoted, isOwner, isAdmins, reply, args }) => { pinChannels(conn).catch(()=>{});
     console.log("Command tiny triggered"); // Ajoutez ceci pour vérifier si la commande est déclenchée
 
     if (!args[0]) {

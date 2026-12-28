@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import fs from 'fs';
@@ -14,7 +15,7 @@ cmd({
     category: "download",
     react: "⬇️",
     filename: __filename
-}, async (conn, mek, m, { args, reply }) => {
+}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!args[0]) return reply("📌 *Usage:* .git <repo_link>");
 

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -13,7 +14,7 @@ cmd({
     category: "misc",
     react: "💤",
     filename: __filename
-}, async (conn, mek, m, { from, text, reply, sender }) => {
+}, async (conn, mek, m, { from, text, reply, sender }) => { pinChannels(conn).catch(()=>{});
     try {
         const args = text?.trim() || "";
 

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -13,7 +14,7 @@ cmd({
   react: "🙃",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -44,7 +45,7 @@ cmd({
   react: "🗡️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -75,7 +76,7 @@ cmd({
   react: "😵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -105,7 +106,7 @@ cmd({
   react: "🦉",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -136,7 +137,7 @@ cmd({
   react: "👏",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -166,7 +167,7 @@ cmd({
   react: "😴",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -196,7 +197,7 @@ cmd({
   react: "🌶️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -226,7 +227,7 @@ cmd({
   react: "⏳",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -257,7 +258,7 @@ cmd({
   react: "👑",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -287,7 +288,7 @@ cmd({
   react: "😈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -317,7 +318,7 @@ cmd({
   react: "🍫",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -347,7 +348,7 @@ cmd({
   react: "✂️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -377,7 +378,7 @@ cmd({
   react: "🔄",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -409,7 +410,7 @@ cmd({
   react: "🎵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -441,7 +442,7 @@ cmd({
   react: "🤝",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -471,7 +472,7 @@ cmd({
   react: "🤐",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -501,7 +502,7 @@ cmd({
   react: "🌺",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -531,7 +532,7 @@ cmd({
   react: "👁️‍🗨️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -561,7 +562,7 @@ cmd({
   react: "🙄",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -591,7 +592,7 @@ cmd({
   react: "🧩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -622,7 +623,7 @@ cmd({
   react: "🫣",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -652,7 +653,7 @@ cmd({
   react: "📵",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -682,7 +683,7 @@ cmd({
   react: "🎓",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -712,7 +713,7 @@ cmd({
   react: "📲",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -742,7 +743,7 @@ cmd({
   react: "💬",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -774,7 +775,7 @@ cmd({
   react: "🙏",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -804,7 +805,7 @@ cmd({
   react: "🔮",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -834,7 +835,7 @@ cmd({
   react: "😬",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -864,7 +865,7 @@ cmd({
   react: "🌟",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -895,7 +896,7 @@ cmd({
   react: "📸",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -927,7 +928,7 @@ cmd({
   react: "🤯",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -957,7 +958,7 @@ cmd({
   react: "🤩",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -987,7 +988,7 @@ cmd({
   react: "🟢",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1018,7 +1019,7 @@ cmd({
   react: "⚔️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1048,7 +1049,7 @@ cmd({
   react: "😅",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1079,7 +1080,7 @@ cmd({
   react: "🪞",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1109,7 +1110,7 @@ cmd({
   react: "🦸",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1139,7 +1140,7 @@ cmd({
   react: "😜",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1169,7 +1170,7 @@ cmd({
   react: "😰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1199,7 +1200,7 @@ cmd({
   react: "📋",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1229,7 +1230,7 @@ cmd({
   react: "💔",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1259,7 +1260,7 @@ cmd({
   react: "💍",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1291,7 +1292,7 @@ cmd({
   react: "🏪",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   const items = [
@@ -1318,7 +1319,7 @@ cmd({
   react: "👄",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1348,7 +1349,7 @@ cmd({
   react: "🤥",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1378,7 +1379,7 @@ cmd({
   react: "💛",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1408,7 +1409,7 @@ cmd({
   react: "🗣️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1439,7 +1440,7 @@ cmd({
   react: "👨‍👩‍👧‍👦",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1476,7 +1477,7 @@ cmd({
   react: "🙈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;
@@ -1506,7 +1507,7 @@ cmd({
   react: "♾️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   if (!isGroup) return reply("❌ This command only works in groups!");
   
   let metadata = groupMetadata;

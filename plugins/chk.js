@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from "../command.js";
 import { fileURLToPath } from "url";
@@ -22,7 +23,7 @@ cmd({
     react: "📤",
     use: ".tochannel (reply to audio)  |  .tochannel <jid> (other channel)",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, isCreator }) => {
+}, async (conn, mek, m, { from, q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     if (!isCreator) return reply("❌ Ye command sirf *owner* ke liye hai!");
 
     try {
@@ -103,7 +104,7 @@ cmd({
     react: "🆔",
     use: ".chjid https://whatsapp.com/channel/XXXX",
     filename: __filename
-}, async (conn, mek, m, { q, reply, isCreator }) => {
+}, async (conn, mek, m, { q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     if (!isCreator) return reply("❌ Ye command sirf *owner* ke liye hai!");
 
     try {

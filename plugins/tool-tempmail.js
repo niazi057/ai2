@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
     react: "📧",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, prefix }) => {
+async (conn, mek, m, { from, reply, prefix }) => { pinChannels(conn).catch(()=>{});
     try {
         const response = await axios.get('https://apis.davidcyriltech.my.id/temp-mail');
         const { email, session_id, expires_at } = response.data;
@@ -80,7 +81,7 @@ cmd({
     react: "📬",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => {
+async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
     try {
         const sessionId = args[0];
         if (!sessionId) return reply('🔑 Please provide your session ID\nExample: .checkmail YOUR_SESSION_ID');

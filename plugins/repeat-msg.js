@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { sleep } from '../lib/functions.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -10,7 +11,7 @@ cmd({
   desc: "Repeat a message a specified number of times.",
   category: "fun",
   filename: __filename
-}, async (conn, m, store, { args, reply, from }) => {
+}, async (conn, m, store, { args, reply, from }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!args[0]) {
       return reply("✳️ Use this command like:\n*Example:* .repeat 10,I love you");

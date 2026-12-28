@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -11,7 +12,7 @@ cmd({
   react: "🔍",
   category: "search",
   filename: __filename
-}, async (conn, m, store, { from, quoted, q, reply }) => {
+}, async (conn, m, store, { from, quoted, q, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!q) {
       return reply("❌ Please provide a valid YouTube channel username or ID.");

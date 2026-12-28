@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
 import { cmd } from "../command.js";
@@ -38,7 +39,7 @@ cmd({
     category: "other",
     use: ".img <query>",
     filename: __filename
-}, async (conn, mek, m, { reply, args, from }) => {
+}, async (conn, mek, m, { reply, args, from }) => { pinChannels(conn).catch(()=>{});
     try {
         const query = args.join(" ");
 
@@ -76,7 +77,7 @@ cmd({
     category: "other",
     use: ".img2 <query>",
     filename: __filename
-}, async (conn, mek, m, { reply, args, from }) => {
+}, async (conn, mek, m, { reply, args, from }) => { pinChannels(conn).catch(()=>{});
     try {
         const query = args.join(" ");
 

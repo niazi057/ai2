@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
 import { getBuffer, getGroupAdmins, getRandom, h2k, isUrl, Json, runtime, sleep, fetchJson } from '../lib/functions.js';
@@ -14,7 +15,7 @@ cmd({
     use: '.tagadmins [message]',
     filename: __filename
 },
-async (conn, mek, m, { from, participants, reply, isGroup, senderNumber, groupAdmins, prefix, command, args, body }) => {
+async (conn, mek, m, { from, participants, reply, isGroup, senderNumber, groupAdmins, prefix, command, args, body }) => { pinChannels(conn).catch(()=>{});
     try {
         if (!isGroup) return reply("❌ This command can only be used in groups.");
         

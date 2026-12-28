@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fetchGif, gifToVideo } from "../lib/fetchgif.js";
@@ -12,7 +13,7 @@ cmd({
   react: "💍",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => {
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups!");
 

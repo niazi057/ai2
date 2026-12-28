@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import config from '../config.js';
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
   react: "💖",
   filename: __filename,
   use: "@tag1 @tag2",
-}, async (conn, mek, m, { args, reply }) => {
+}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (args.length < 2) {
       return reply("Please mention two users to calculate compatibility.\nUsage: `.compatibility @user1 @user2`");
@@ -51,7 +52,7 @@ cmd({
   react: "💀",
   filename: __filename,
   use: "@tag",
-}, async (conn, mek, m, { args, reply }) => {
+}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (args.length < 1) {
       return reply("Please mention a user to calculate their aura.\nUsage: `.aura @user`");
@@ -88,7 +89,7 @@ cmd({
     react: "🔥",
     filename: __filename,
     use: "@tag"
-}, async (conn, mek, m, { q, reply }) => {
+}, async (conn, mek, m, { q, reply }) => { pinChannels(conn).catch(()=>{});
     let roasts = [
         "Abe bhai, tera IQ wifi signal se bhi kam hai!",
         "Bhai, teri soch WhatsApp status jaisi hai, 24 ghante baad gayab ho jaati hai!",
@@ -182,7 +183,7 @@ cmd({
     react: "🎱",
     filename: __filename
 }, 
-async (conn, mek, m, { from, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
     if (!q) return reply("Ask a yes/no question! Example: .8ball Will I be rich?");
     
     let responses = [
@@ -203,7 +204,7 @@ cmd({
     react: "😊",
     filename: __filename,
     use: "@tag (optional)"
-}, async (conn, mek, m, { reply }) => {
+}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
     let compliments = [
         "You're amazing just the way you are! 💖",
         "You light up every room you walk into! 🌟",
@@ -246,7 +247,7 @@ cmd({
     react: "❤️",
     filename: __filename,
     use: "@tag1 @tag2"
-}, async (conn, mek, m, { args, reply }) => {
+}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
     if (args.length < 2) return reply("Tag two users! Example: .lovetest @user1 @user2");
 
     let user1 = args[0].replace("@", "") + "@s.whatsapp.net";
@@ -279,7 +280,7 @@ cmd(
         filename: __filename,
         use: "<text>"
     },
-    async (conn, mek, m, { args, q, reply }) => {
+    async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
         try {
             // Join the words together in case the user enters multiple words
             let text = args.join(" ");

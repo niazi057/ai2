@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import config from '../config.js';
 import { cmd } from '../command.js';
@@ -19,7 +20,7 @@ cmd({
     category: "download",
     use: ".tsticker <telegram_sticker_url>",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, isCreator }) => {
+}, async (conn, mek, m, { from, q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
     try {
         // Owner restriction
         if (!isCreator) {

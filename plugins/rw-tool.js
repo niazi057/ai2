@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import axios from "axios";
 import { fileURLToPath } from 'url';
@@ -12,7 +13,7 @@ cmd({
   category: "utility",
   use: ".rw <keyword>",
   filename: __filename
-}, async (conn, m, store, { from, args, reply }) => {
+}, async (conn, m, store, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     const query = args.join(" ") || "random";
     const apiUrl = `https://pikabotzapi.vercel.app/random/randomwall/?apikey=anya-md&query=${encodeURIComponent(query)}`;

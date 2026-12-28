@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -26,7 +27,7 @@ cmd({
     category: "tools",
     react: "✨",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, text }) => {
+}, async (conn, mek, m, { from, q, reply, text }) => { pinChannels(conn).catch(()=>{});
     try {
         const input = (q || text || '').trim();
         if (!input) {

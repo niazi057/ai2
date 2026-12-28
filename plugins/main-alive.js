@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 
 import { cmd, commands } from '../command.js';
 import os from "os";
@@ -34,7 +35,7 @@ cmd({
     react: "🚀",
     filename: __filename
 },
-async (conn, mek, m, { from, quoted, sender, reply }) => {
+async (conn, mek, m, { from, quoted, sender, reply }) => { pinChannels(conn).catch(()=>{});
     try {
         // ⏳ Initial React
         await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });

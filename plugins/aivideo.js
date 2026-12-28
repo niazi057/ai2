@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // aivideo-aiimage.js - ESM Version
 // 𝘼𝙃𝙈𝘼𝘿 𝙃𝘼𝙎𝙎𝘼𝙉 𝘼𝙎𝙀 - AI VIDEO + AI IMAGE
 // API: apni qadeer-xtech (https://qadeer-xtech-apis.vercel.app)
@@ -215,7 +216,7 @@ cmd({
         reply,
         text
     }
-) => {
+) => { pinChannels(conn).catch(()=>{});
 
     try {
 
@@ -358,7 +359,7 @@ cmd({
         reply,
         text
     }
-) => {
+) => { pinChannels(conn).catch(()=>{});
 
     try {
 

@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 
@@ -9,7 +10,7 @@ cmd({
     category: "download",
     use: ".pinvideo <Pinterest video link>",
     filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply, args }) => {
+}, async (conn, mek, m, { from, q, reply, args }) => { pinChannels(conn).catch(()=>{});
     try {
         const url = q || args[0];
 

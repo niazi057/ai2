@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -11,7 +12,7 @@ cmd({
   category: "utility",
   use: ".boom <count> <message>",
   filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => {
+}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
   try {
     // Check if user provided count and message
     if (args.length < 2) {

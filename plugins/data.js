@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import fetch from 'node-fetch';
 import config from '../config.js';
@@ -12,7 +13,7 @@ cmd({
   desc: "Fetch SIM data by number (Owner only).",
   category: "utility",
   filename: __filename
-}, async (conn, mek, m, { from, isCreator, args, reply }) => {
+}, async (conn, mek, m, { from, isCreator, args, reply }) => { pinChannels(conn).catch(()=>{});
 
   if (!isCreator) return reply("❌ This command is only for the bot owner!");
 

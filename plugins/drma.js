@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 // drama.js - ESM Version
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
@@ -297,7 +298,7 @@ cmd(
         filename: __filename
     },
 
-    async (conn, mek, m, { from, q, reply, prefix, command }) => {
+    async (conn, mek, m, { from, q, reply, prefix, command }) => { pinChannels(conn).catch(()=>{});
 
         try {
 

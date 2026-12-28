@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd, commands } from "../command.js";
 import { fetchJson } from "../lib/functions.js";
 import { translate } from "@vitalets/google-translate-api";
@@ -12,7 +13,7 @@ cmd({
   desc: "Fetch Wikipedia information and translate to English.",
   category: "utility",
   filename: __filename
-}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, reply }) => {
+}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!q) {
       return reply("Please provide a search query for Wikipedia.");

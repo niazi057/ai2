@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import { cmd, commands } from '../command.js';
 import config from '../config.js';
 import fs from 'fs';
@@ -15,7 +16,7 @@ cmd({
   desc: "Bot makes a broadcast in all groups",
   filename: __filename,
   use: "<text for broadcast.>"
-}, async (conn, mek, m, { q, isGroup, isAdmins, reply }) => {
+}, async (conn, mek, m, { q, isGroup, isAdmins, reply }) => { pinChannels(conn).catch(()=>{});
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups!");
     if (!isAdmins) return reply("❌ You need to be an admin to broadcast in this group!");

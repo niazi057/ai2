@@ -1,3 +1,4 @@
+import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -21,7 +22,7 @@ cmd({
     category: "download",
     use: ".movie <movie name>",
     filename: __filename
-}, async (conn, mek, m, { from, reply, q, args }) => {
+}, async (conn, mek, m, { from, reply, q, args }) => { pinChannels(conn).catch(()=>{});
     try {
         const query = q || args.join(' ') || m.quoted?.text;
         if (!query) {
