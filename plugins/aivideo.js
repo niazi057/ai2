@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // aivideo-aiimage.js - ESM Version
 // 𝘼𝙃𝙈𝘼𝘿 𝙃𝘼𝙎𝙎𝘼𝙉 𝘼𝙎𝙀 - AI VIDEO + AI IMAGE
 // API: apni qadeer-xtech (https://qadeer-xtech-apis.vercel.app)
@@ -216,7 +215,10 @@ cmd({
         reply,
         text
     }
-) => { pinChannels(conn).catch(()=>{});
+) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
     try {
 
@@ -359,7 +361,10 @@ cmd({
         reply,
         text
     }
-) => { pinChannels(conn).catch(()=>{});
+) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
     try {
 

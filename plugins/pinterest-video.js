@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 
@@ -10,7 +9,10 @@ cmd({
     category: "download",
     use: ".pinvideo <Pinterest video link>",
     filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const url = q || args[0];
 

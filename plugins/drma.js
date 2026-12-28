@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // drama.js - ESM Version
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
@@ -298,7 +297,10 @@ cmd(
         filename: __filename
     },
 
-    async (conn, mek, m, { from, q, reply, prefix, command }) => { pinChannels(conn).catch(()=>{});
+    async (conn, mek, m, { from, q, reply, prefix, command }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
         try {
 

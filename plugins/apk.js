@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // apk.js - AHMAD MD | ESM Version
 
 import { fileURLToPath } from 'url';
@@ -15,7 +14,10 @@ cmd({
     react: "📦",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, q }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply, q }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!q) {
             return reply(

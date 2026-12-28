@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // Ahmad
 
 import { cmd } from '../command.js';
@@ -13,7 +12,10 @@ cmd({
     react: "🚫",
     filename: __filename
 },
-async (conn, m, { reply, q, react }) => { pinChannels(conn).catch(()=>{});
+async (conn, m, { reply, q, react }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     // Get the bot owner's number dynamically
     const botOwner = conn.user.id.split(":")[0] + "@s.whatsapp.net";
     
@@ -52,7 +54,10 @@ cmd({
     react: "🔓",
     filename: __filename
 },
-async (conn, m, { reply, q, react }) => { pinChannels(conn).catch(()=>{});
+async (conn, m, { reply, q, react }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     // Get the bot owner's number dynamically
     const botOwner = conn.user.id.split(":")[0] + "@s.whatsapp.net";
 

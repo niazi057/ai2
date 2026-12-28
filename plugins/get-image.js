@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -12,7 +11,10 @@ cmd({
     category: "utility",
     react: "🖼️",
     filename: __filename
-}, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, text }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!text) return reply('Please provide an image URL\nExample: !getimage https://example.com/image.jpg');
 

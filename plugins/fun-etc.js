@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fetchGif, gifToVideo } from "../lib/fetchgif.js";
@@ -13,7 +12,10 @@ cmd({
   react: "💍",
   category: "fun",
   filename: __filename
-}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, store, { isGroup, groupMetadata, reply, sender }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (!isGroup) return reply("❌ This command can only be used in groups!");
 

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import config from '../config.js';
 import { sleep } from '../lib/functions.js';
@@ -12,7 +11,10 @@ cmd({
   category: "main",
   react: "💀",
   filename: __filename
-}, async (sock, m, msg, { from, userConfig }) => { pinChannels(sock).catch(()=>{});
+}, async (sock, m, msg, { from, userConfig }) => { try { sock.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     // Get values from userConfig with fallback to config
     const OWNER_NUMBER = userConfig?.OWNER_NUMBER || config.OWNER_NUMBER || "0000000000";

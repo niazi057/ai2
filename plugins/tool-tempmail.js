@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -13,7 +12,10 @@ cmd({
     react: "📧",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, prefix }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply, prefix }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const response = await axios.get('https://apis.davidcyriltech.my.id/temp-mail');
         const { email, session_id, expires_at } = response.data;
@@ -81,7 +83,10 @@ cmd({
     react: "📬",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const sessionId = args[0];
         if (!sessionId) return reply('🔑 Please provide your session ID\nExample: .checkmail YOUR_SESSION_ID');

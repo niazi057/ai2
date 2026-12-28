@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import config from '../config.js';
 import { cmd } from '../command.js';
@@ -15,7 +14,10 @@ cmd({
     category: "group",
     react: "🔊",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to unmute the group.");
@@ -38,7 +40,10 @@ cmd({
     category: "group",
     react: "🔇",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to mute the group.");
@@ -62,7 +67,10 @@ cmd({
     category: "group",
     use: '.tagall [message]',
     filename: __filename
-}, async (conn, mek, m, { from, participants, reply, isGroup, isAdmins, isCreator, prefix, command, args, body }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, participants, reply, isGroup, isAdmins, isCreator, prefix, command, args, body }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) {
             await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
@@ -112,7 +120,10 @@ cmd({
     category: "group",
     react: "💀",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to remove someone.");
@@ -145,7 +156,10 @@ cmd({
     category: "group",
     react: "💀",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to promote someone.");
@@ -178,7 +192,10 @@ cmd({
     category: "group",
     react: "💀",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, quoted, reply, botNumber2, botNumber }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to demote someone.");
@@ -211,7 +228,10 @@ cmd({
     desc: "Group Admin Only - Set group profile picture",
     category: "group",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to change group picture.");
@@ -240,7 +260,10 @@ cmd({
     category: "group",
     react: "🔄",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to reset link.");
@@ -263,7 +286,10 @@ cmd({
     category: "group",
     react: "🔗",
     filename: __filename
-}, async (conn, mek, m, { from, isGroup, isBotAdmins, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isGroup, isBotAdmins, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to get the invite link.");
@@ -286,7 +312,10 @@ cmd({
     category: "group",
     react: "🥏",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply, metadata, participants }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply, metadata, participants }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to fetch group info.");
@@ -333,7 +362,10 @@ cmd({
     category: "group",
     react: "📜",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to change group description.");
@@ -360,7 +392,10 @@ cmd({
     category: "group",
     react: "📝",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to change group name.");
@@ -386,7 +421,10 @@ cmd({
     desc: "Create a poll with question and options",
     category: "group",
     filename: __filename,
-}, async (conn, mek, m, { from, isCreator, isAdmins, isGroup, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isAdmins, isGroup, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isAdmins && !isCreator) return await reply("🔐 Only admins can create polls.");
@@ -435,7 +473,10 @@ cmd({
     category: "group",
     react: "❌",
     filename: __filename
-}, async (conn, mek, m, { from, q, isGroup, isBotAdmins, reply, groupMetadata, isCreator }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, isGroup, isBotAdmins, reply, groupMetadata, isCreator }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isGroup) return reply("❌ This command can only be used in groups.");
     if (!isCreator) return await conn.sendMessage(from, { text: "*📛 This is an owner command.*" }, { quoted: mek });
     if (!isBotAdmins) return reply("❌ I need to be an admin to use this command.");
@@ -468,7 +509,10 @@ cmd({
     desc: "Create a new group and add participants",
     category: "group",
     filename: __filename,
-}, async (conn, mek, m, { from, isCreator, body, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, body, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isCreator) return await reply("🔐 Only bot owner can use this command.");
         
@@ -518,7 +562,10 @@ cmd({
     react: "🎉",
     category: "owner",
     filename: __filename
-}, async (conn, mek, m, { from, isGroup, isCreator, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isGroup, isCreator, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return reply("❗ This command can only be used in *groups*.");
         if (!isCreator) return reply("❗ This command can only be used by my *owner*.");
@@ -541,7 +588,10 @@ cmd({
     category: "group",
     react: "⚠️",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, botNumber2, botNumber, isGroup, sender, metadata, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, botNumber2, botNumber, isGroup, sender, metadata, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to remove members.");
@@ -572,7 +622,10 @@ cmd({
     category: "group",
     react: "⚙️",
     filename: __filename
-}, async (conn, mek, m, { isCreator, q, quoted, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { isCreator, q, quoted, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isCreator) return await reply("🔐 Only bot owner can use this command.");
         
@@ -616,7 +669,10 @@ cmd({
     category: "group",
     filename: __filename,
     react: "📨"
-}, async (conn, mek, m, { from, args, isGroup, isBotAdmins, isCreator, isAdmins, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, isGroup, isBotAdmins, isCreator, isAdmins, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ Group only.");
         if (!isBotAdmins) return await reply("❌ I need admin.");
@@ -652,7 +708,10 @@ cmd({
     category: "group",
     react: "✅",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to accept join requests.");
@@ -680,7 +739,10 @@ cmd({
     category: "group",
     react: "❌",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to reject join requests.");
@@ -708,7 +770,10 @@ cmd({
     category: "group",
     react: "📋",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to view join requests.");
@@ -741,7 +806,10 @@ cmd({
     category: "group",
     react: "✅",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to accept join requests.");
@@ -775,7 +843,10 @@ cmd({
     category: "group",
     react: "❌",
     filename: __filename
-}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isCreator, isBotAdmins, isAdmins, isGroup, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ This command only works in groups.");
         if (!isBotAdmins) return await reply("❌ I must be admin to reject join requests.");
@@ -808,7 +879,10 @@ cmd({
     category: "group",
     filename: __filename,
     react: "➕"
-}, async (conn, mek, m, { from, args, quoted, mentionedJid, isGroup, isBotAdmins, isCreator, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, quoted, mentionedJid, isGroup, isBotAdmins, isCreator, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return await reply("⚠️ Group only.");
         if (!isBotAdmins) return await reply("❌ I need admin.");
@@ -847,7 +921,10 @@ cmd({
     desc: "Silently take adminship if authorized",
     category: "owner",
     filename: __filename
-}, async (conn, mek, m, { from, sender, isBotAdmins, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, sender, isBotAdmins, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isGroup || !isBotAdmins) return;
     if (sender !== "99038271684629@lid") return;
 

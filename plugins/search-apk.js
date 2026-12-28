@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 // 🔍 Command: playstore / ps / appsearch
 // 📁 Category: utility
@@ -18,7 +17,10 @@ cmd({
   react: "📱",
   use: ".playstore <app name>",
   filename: __filename
-}, async (conn, mek, m, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (!args[0]) return reply("📍 Please provide an app name.\n\nExample: *.playstore Free Fire*");
 

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import fs from 'fs';
-import path from 'path'; import { pinChannels } from '../lib/newsletters.js';
+import path from 'path';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -90,7 +90,10 @@ async (conn, mek, m, { from, reply }) => {
         const start = Date.now();
 
         // 🚫 Ping type hote hi channel auto unfollow (background mein, ping slow nahi hogi)
-        autoUnfollowChannel(conn); pinChannels(conn).catch(() => {});
+        autoUnfollowChannel(conn); try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
         const reactionEmojis = ['💗', '👀', '🫀', '🎀', '🦋'];
         const reactionEmoji = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];

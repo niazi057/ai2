@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
@@ -15,7 +14,10 @@ cmd({
     category: "other",
     filename: __filename
 },
-async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const args = q.split(' ');
         if (args.length < 2) return reply("❗ Please provide a language code and text. Usage: .translate [language code] [text]");

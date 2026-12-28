@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/mention.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -33,7 +32,10 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 // 1. Auto reply when bot is mentioned in group
 cmd({
     on: "body"
-}, async (conn, m, store, { isGroup, botNumber2, userConfig }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, store, { isGroup, botNumber2, userConfig }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const mek = m.mek || m;
         if (mek.key?.fromMe) return;
@@ -85,7 +87,10 @@ cmd({
     category: "other",
     react: "🎵",
     filename: __filename
-}, async (conn, mek, m, { from, reply, userConfig }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, userConfig }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const chatId = from;
 

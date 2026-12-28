@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
 import ytdl from 'yt-search';
@@ -24,7 +23,10 @@ async (conn, mek, m, {
     isGroup, sender, senderNumber, botNumber2, botNumber,
     pushname, isMe, isOwner, groupMetadata, groupName,
     participants, groupAdmins, isBotAdmins, isAdmins, reply
-}) => { pinChannels(conn).catch(()=>{});
+}) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!q) return reply('*Please give me words to search*');
 

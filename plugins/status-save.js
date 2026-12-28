@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import config from '../config.js';
 import { fileURLToPath } from 'url';
@@ -20,7 +19,10 @@ cmd({
   reply,
   sender,
   userConfig  // Added userConfig parameter
-}) => { pinChannels(client).catch(()=>{});
+}) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     // Ignore messages from groups (remove this line if you want it to work in groups too)
     if (isGroup) return;

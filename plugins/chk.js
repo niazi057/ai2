@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from "../command.js";
 import { fileURLToPath } from "url";
@@ -23,7 +22,10 @@ cmd({
     react: "📤",
     use: ".tochannel (reply to audio)  |  .tochannel <jid> (other channel)",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply, isCreator }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isCreator) return reply("❌ Ye command sirf *owner* ke liye hai!");
 
     try {
@@ -104,7 +106,10 @@ cmd({
     react: "🆔",
     use: ".chjid https://whatsapp.com/channel/XXXX",
     filename: __filename
-}, async (conn, mek, m, { q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { q, reply, isCreator }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isCreator) return reply("❌ Ye command sirf *owner* ke liye hai!");
 
     try {

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd, commands } from "../command.js";
 import { fetchJson } from "../lib/functions.js";
 import { translate } from "@vitalets/google-translate-api";
@@ -13,7 +12,10 @@ cmd({
   desc: "Fetch Wikipedia information and translate to English.",
   category: "utility",
   filename: __filename
-}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (!q) {
       return reply("Please provide a search query for Wikipedia.");

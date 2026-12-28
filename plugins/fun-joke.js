@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { sleep } from '../lib/functions.js';
 import { cmd, commands } from "../command.js";
@@ -12,7 +11,10 @@ cmd({
   react: "🤣",
   category: "fun",
   filename: __filename
-}, async (conn, m, store, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, store, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const response = await axios.get("https://official-joke-api.appspot.com/random_joke");
     const joke = response.data;

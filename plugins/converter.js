@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/converter.js - ESM Version
 import { fileURLToPath } from 'url';
 import converter from '../lib/converter.js';
@@ -14,7 +13,10 @@ cmd({
     category: 'utility',
     react: '🖼️',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted) {
         return await client.sendMessage(from, {
             text: "✨ *Sticker Converter*\n\nPlease reply to a sticker message\n\nExample: `.convert` (reply to sticker)"
@@ -57,7 +59,10 @@ cmd({
     category: 'audio',
     react: '🎵',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!match.quoted) {
             return await client.sendMessage(from, {
@@ -107,7 +112,10 @@ cmd({
     category: 'audio',
     react: '🎙️',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!match.quoted) {
         return await client.sendMessage(from, {
             text: "*🗣️ Please reply to a video/audio message*"

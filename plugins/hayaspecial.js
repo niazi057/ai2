@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import config from '../config.js';
 import { cmd, commands } from '../command.js';
 import path from 'path';
@@ -135,7 +134,10 @@ patternLoop.forEach((ptrn) => {
         react: "⚡",
         filename: __filename
     },
-    async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+    async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
         try {
             // Pattern se song number nikaalo
             // Example: "hayasong10" -> "10" | "hayasong" -> default 1

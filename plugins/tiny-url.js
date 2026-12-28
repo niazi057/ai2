@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import fetch from "node-fetch";
 import axios from "axios";
@@ -15,7 +14,10 @@ cmd({
     use: "<url>",
     filename: __filename,
 },
-async (conn, mek, m, { from, quoted, isOwner, isAdmins, reply, args }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, quoted, isOwner, isAdmins, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     console.log("Command tiny triggered"); // Ajoutez ceci pour vérifier si la commande est déclenchée
 
     if (!args[0]) {

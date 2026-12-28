@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -32,7 +31,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url1 }, 
@@ -53,7 +55,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url2 }, 
@@ -74,7 +79,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url3 }, 
@@ -95,7 +103,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url4 }, 
@@ -116,7 +127,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url5 }, 
@@ -137,7 +151,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url6 }, 
@@ -158,7 +175,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url7 }, 
@@ -179,7 +199,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url8 }, 
@@ -200,7 +223,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url9 }, 
@@ -221,7 +247,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url10 }, 
@@ -242,7 +271,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url11 }, 
@@ -263,7 +295,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url12 }, 
@@ -284,7 +319,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url13 }, 
@@ -305,7 +343,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url14 }, 
@@ -326,7 +367,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url15 }, 
@@ -347,7 +391,10 @@ cmd({
     react: "🎵",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { 
             audio: { url: soundUrls.url16 }, 

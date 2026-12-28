@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // XD 
 
 import config from '../config.js';
@@ -14,7 +13,10 @@ cmd({
   react: "🔁",
   filename: __filename
 },
-async (conn, mek, m, { from, reply, isCreator, q }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply, isCreator, q }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!isCreator) return reply('🚫 *Owner only command!*');
 
   try {

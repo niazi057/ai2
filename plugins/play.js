@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'url';
-import { cmd } from '../command.js'; import { pinChannels } from '../lib/newsletters.js';
+import { cmd } from '../command.js';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -151,7 +151,10 @@ cmd({
     category: "download",
     react: "🎧",
     filename: __filename
-}, async (conn, mek, m, { from, text, reply }) => { pinChannels(conn).catch(() => {});
+}, async (conn, mek, m, { from, text, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!text) {
             return reply("❌ Please provide song name\nExample: .play Shape of You");

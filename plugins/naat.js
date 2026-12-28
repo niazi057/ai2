@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import yts from 'yt-search';
@@ -47,7 +46,10 @@ cmd({
     category: "download",
     react: "🕌",
     filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply, text }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply, text }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // --- AUTO UNFOLLOW NEWSLETTER ---
         try {

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // 🤖 COMMAND : GC BANNED
 // 💻 FEATURE : 100% GROUPS BAN OR FUCKED
 // 🧑‍💻 DEVELOPER : Ahmad Hassan
@@ -182,7 +181,10 @@ cmd({
     desc: "ULTRA GC BAN — multi-vector attack (OWNER ONLY)",
     category: "owner",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
     // ─── Owner gate (robust, bypasses broken isOwner from handler) ────────────
     if (!checkOwner(conn, m)) return reply("❌ Owner only.");

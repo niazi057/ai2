@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/msg.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -12,7 +11,10 @@ cmd({
     desc: "msg text messages multiple times",
     category: "owner",
     filename: __filename
-}, async (client, message, match, { isCreator, reply, from, q }) => { pinChannels(client).catch(()=>{});
+}, async (client, message, match, { isCreator, reply, from, q }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isCreator) return await reply("*📛 Owner Only Command*");
         

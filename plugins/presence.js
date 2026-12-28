@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -7,7 +6,10 @@ const __filename = fileURLToPath(import.meta.url);
 // ===== ALWAYS ONLINE =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get userConfig from context
         const config = userConfig || {};
@@ -26,7 +28,10 @@ cmd({
 // ===== AUTO TYPING =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get userConfig from context
         const config = userConfig || {};
@@ -52,7 +57,10 @@ cmd({
 // ===== AUTO RECORDING =====
 cmd({
     on: "body"
-}, async (conn, mek, m, { from, isGroup, userConfig }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, isGroup, userConfig }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get userConfig from context
         const config = userConfig || {};

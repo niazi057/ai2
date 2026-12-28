@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -29,7 +28,10 @@ wallpaperUrls.forEach((url, index) => {
         react: "🖼️",
         filename: __filename
     },
-    async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+    async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
         try {
             await conn.sendMessage(from, { 
                 image: { url: url }, 

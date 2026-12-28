@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import config from '../config.js';
 import { fileURLToPath } from 'url';
@@ -13,7 +12,10 @@ cmd({
   react: "💖",
   filename: __filename,
   use: "@tag1 @tag2",
-}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (args.length < 2) {
       return reply("Please mention two users to calculate compatibility.\nUsage: `.compatibility @user1 @user2`");
@@ -52,7 +54,10 @@ cmd({
   react: "💀",
   filename: __filename,
   use: "@tag",
-}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (args.length < 1) {
       return reply("Please mention a user to calculate their aura.\nUsage: `.aura @user`");
@@ -89,7 +94,10 @@ cmd({
     react: "🔥",
     filename: __filename,
     use: "@tag"
-}, async (conn, mek, m, { q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     let roasts = [
         "Abe bhai, tera IQ wifi signal se bhi kam hai!",
         "Bhai, teri soch WhatsApp status jaisi hai, 24 ghante baad gayab ho jaati hai!",
@@ -183,7 +191,10 @@ cmd({
     react: "🎱",
     filename: __filename
 }, 
-async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!q) return reply("Ask a yes/no question! Example: .8ball Will I be rich?");
     
     let responses = [
@@ -204,7 +215,10 @@ cmd({
     react: "😊",
     filename: __filename,
     use: "@tag (optional)"
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     let compliments = [
         "You're amazing just the way you are! 💖",
         "You light up every room you walk into! 🌟",
@@ -247,7 +261,10 @@ cmd({
     react: "❤️",
     filename: __filename,
     use: "@tag1 @tag2"
-}, async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (args.length < 2) return reply("Tag two users! Example: .lovetest @user1 @user2");
 
     let user1 = args[0].replace("@", "") + "@s.whatsapp.net";
@@ -280,7 +297,10 @@ cmd(
         filename: __filename,
         use: "<text>"
     },
-    async (conn, mek, m, { args, q, reply }) => { pinChannels(conn).catch(()=>{});
+    async (conn, mek, m, { args, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
         try {
             // Join the words together in case the user enters multiple words
             let text = args.join(" ");

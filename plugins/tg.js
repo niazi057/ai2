@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import config from '../config.js';
 import { cmd } from '../command.js';
@@ -20,7 +19,10 @@ cmd({
     category: "download",
     use: ".tsticker <telegram_sticker_url>",
     filename: __filename
-}, async (conn, mek, m, { from, q, reply, isCreator }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply, isCreator }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Owner restriction
         if (!isCreator) {

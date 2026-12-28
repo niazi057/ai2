@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import fs from 'fs-extra';
@@ -80,7 +79,10 @@ cmd({
     category: "utility",
     react: "💾",
     filename: __filename
-}, async (sock, msg, m, { from, reply, isCreator }) => { pinChannels(sock).catch(()=>{});
+}, async (sock, msg, m, { from, reply, isCreator }) => { try { sock.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isCreator) return reply("*📛 ᴛʜɪs ɪs ᴀʜᴍᴀᴅ ʜᴀssᴀɴ's ᴄᴏᴍᴍᴀɴᴅ.*");
 
     try {
@@ -172,7 +174,10 @@ cmd({
     category: "utility",
     react: "⚡",
     filename: __filename
-}, async (sock, msg, m, { from, args, reply, isCreator }) => { pinChannels(sock).catch(()=>{});
+}, async (sock, msg, m, { from, args, reply, isCreator }) => { try { sock.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { sock.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!isCreator) return reply("*📛 ᴛʜɪs ɪs ᴀʜᴍᴀᴅ ʜᴀssᴀɴ's ᴄᴏᴍᴍᴀɴᴅ.*");
 
     try {
@@ -312,7 +317,10 @@ cmd({
     desc: "Send a custom payment message to a group",
     category: "owner",
     filename: __filename
-}, async (client, message, match, { from, isCreator, reply, text }) => { pinChannels(client).catch(()=>{});
+}, async (client, message, match, { from, isCreator, reply, text }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isCreator) return await reply("*📛 ᴀʜᴍᴀᴅ ʜᴀssᴀɴ ᴏᴡɴᴇʀ ᴏɴʟʏ ᴄᴏᴍᴍᴀɴᴅ*");
 

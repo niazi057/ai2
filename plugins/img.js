@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // AHMAD-MD 
 
 import { cmd } from "../command.js";
@@ -15,7 +14,10 @@ cmd({
     category: "other",
     use: ".img <query>",
     filename: __filename
-}, async (conn, mek, m, { reply, args, from }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply, args, from }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const query = args.join(" ");
         if (!query) {
@@ -68,7 +70,10 @@ cmd({
     category: "other",
     use: ".img2 <query>",
     filename: __filename
-}, async (conn, mek, m, { reply, args, from }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply, args, from }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const query = args.join(" ");
         if (!query) {

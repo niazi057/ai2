@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/ahmad.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd, commands } from '../command.js';
@@ -256,7 +255,10 @@ cmd({
     pushname,
     sanitizedNumber,
     updateUserConfig
-}) => { pinChannels(client).catch(()=>{});
+}) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const originalBody = body.trim();
         

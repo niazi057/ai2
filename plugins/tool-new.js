@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { sleep } from '../lib/functions.js';
 import { cmd, commands } from '../command.js';
 import { fileURLToPath } from 'url';
@@ -11,7 +10,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const colorNames = [
             "Red", "Green", "Blue", "Yellow", "Orange", "Purple", "Pink", "Brown", "Black", "White", 
@@ -34,7 +36,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args.length) return reply("❌ Please provide the text to convert to binary.");
 
@@ -56,7 +61,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args.length) return reply("❌ Please provide the binary string to decode.");
 
@@ -79,7 +87,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure the user provided some text
         if (!args.length) return reply("❌ Please provide the text to encode into Base64.");
@@ -103,7 +114,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure the user provided Base64 text
         if (!args.length) return reply("❌ Please provide the Base64 encoded text to decode.");
@@ -127,7 +141,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args.length) return reply("❌ Please provide the text to encode into URL encoding.");
 
@@ -147,7 +164,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args.length) return reply("❌ Please provide the URL encoded text to decode.");
 
@@ -167,7 +187,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Roll a dice (generate a random number between 1 and 6)
         const result = Math.floor(Math.random() * 6) + 1;
@@ -187,7 +210,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Simulate coin flip (randomly choose Heads or Tails)
         const result = Math.random() < 0.5 ? "Heads" : "Tails";
@@ -206,7 +232,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure text is provided
         if (!args.length) return reply("❌ Please provide the text to flip.");
@@ -228,7 +257,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure two options are provided
         if (args.length < 2) return reply("❌ Please provide two choices to pick from. Example: `.pick Ice Cream, Pizza`");
@@ -250,7 +282,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get current date and time
         const now = new Date();
@@ -278,7 +313,10 @@ cmd({
     category: "utility",
     filename: __filename,
 }, 
-async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get current date
         const now = new Date();
@@ -305,7 +343,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { from, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure the command is used in a group
         if (!isGroup) {
@@ -358,7 +399,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { from, isGroup, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, isGroup, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isGroup) return reply("This command can only be used in groups.");
 
@@ -381,7 +425,10 @@ cmd({
     category: "owner",
     filename: __filename
 },
-async (conn, mek, m, { args, reply, senderNumber }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply, senderNumber }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get the bot owner's number dynamically from conn.user.id
         const botOwner = conn.user.id.split(":")[0]; // Extract the bot owner's number
@@ -421,7 +468,10 @@ cmd({
     category: "owner",
     filename: __filename
 },
-async (conn, mek, m, { args, reply, senderNumber }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply, senderNumber }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Get the bot owner's number dynamically from conn.user.id
         const botOwner = conn.user.id.split(":")[0]; // Extract the bot owner's number
@@ -463,7 +513,10 @@ cmd({
     category: "utility",
     filename: __filename
 },
-async (conn, mek, m, { args, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure arguments are provided
         if (!args[0]) {

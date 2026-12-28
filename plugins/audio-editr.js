@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // AHMAD-MD ALWAYS ON TOP 💜
 
 import { cmd } from '../command.js';
@@ -13,7 +12,10 @@ cmd({
     category: 'audio',
     react: '🗣️',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -47,7 +49,10 @@ cmd({
     category: 'audio',
     react: '🌀',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -83,7 +88,10 @@ cmd({
     category: 'audio',
     react: '🍔',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -117,7 +125,10 @@ cmd({
     category: 'audio',
     react: '🐿️',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -151,7 +162,10 @@ cmd({
     category: 'audio',
     react: '💥',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -186,7 +200,10 @@ cmd({
     category: 'audio',
     react: '📻',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -220,7 +237,10 @@ cmd({
     category: 'audio',
     react: '🤖',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -254,7 +274,10 @@ cmd({
     category: 'audio',
     react: '🐿️',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -289,7 +312,10 @@ cmd({
     category: 'audio',
     react: '🎶',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -323,7 +349,10 @@ cmd({
     category: 'audio',
     react: '📢',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -358,7 +387,10 @@ cmd({
     category: 'audio',
     react: '🔊',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -392,7 +424,10 @@ cmd({
     category: 'audio',
     react: '⏪',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -426,7 +461,10 @@ cmd({
     category: 'audio',
     react: '🐌',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -460,7 +498,10 @@ cmd({
     category: 'audio',
     react: '⚡',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -494,7 +535,10 @@ cmd({
     category: 'audio',
     react: '👶',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"
@@ -528,7 +572,10 @@ cmd({
     category: 'audio',
     react: '👹',
     filename: __filename
-}, async (client, match, message, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, match, message, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     if (!message.quoted || !['audioMessage', 'videoMessage'].includes(message.quoted.mtype)) {
         return await client.sendMessage(from, {
             text: "*🔊 Reply to an audio/video message*"

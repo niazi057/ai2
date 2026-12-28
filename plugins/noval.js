@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -202,7 +201,10 @@ cmd({
   category: 'reading',
   react: '📚',
   filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const key = getKey(from, m);
   const input = (q || '').trim();
 
@@ -282,7 +284,10 @@ cmd({
   category: 'reading',
   react: '📖',
   filename: import.meta.url
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const state = readingBooks.get(getKey(from, m));
 
   if (!state) {
@@ -302,7 +307,10 @@ cmd({
   category: 'reading',
   react: '📖',
   filename: import.meta.url
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const state = readingBooks.get(getKey(from, m));
 
   if (!state) {
@@ -322,7 +330,10 @@ cmd({
   category: 'reading',
   react: '📖',
   filename: import.meta.url
-}, async (conn, mek, m, { from, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const state = readingBooks.get(getKey(from, m));
   const number = Number((q || '').trim());
 

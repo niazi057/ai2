@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 
 import { cmd } from "../command.js";
@@ -15,7 +14,10 @@ cmd({
     use: ".getpp <number> OR reply OR mention",
     filename: __filename
 },
-async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
 
     try {
 

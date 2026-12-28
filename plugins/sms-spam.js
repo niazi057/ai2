@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import fetch from "node-fetch";
 import { fileURLToPath } from 'url';
@@ -12,7 +11,10 @@ cmd({
   desc: "Trigger SMS bombing (Owner Only)",
   category: "main",
   filename: __filename
-}, async (conn, m, msg, { from, isCreator }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, msg, { from, isCreator }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     // Owner check
     if (!isCreator) {

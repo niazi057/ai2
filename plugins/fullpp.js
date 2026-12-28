@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/fullpp.js
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -14,7 +13,10 @@ cmd({
     desc: "Owner Only - Set bot's profile picture (original aspect ratio)",
     category: "owner",
     filename: __filename
-}, async (client, message, m, { from, isCreator }) => { pinChannels(client).catch(()=>{});
+}, async (client, message, m, { from, isCreator }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!isCreator) {
             return await client.sendMessage(from, { text: "*📛 This is an owner command.*" }, { quoted: message });

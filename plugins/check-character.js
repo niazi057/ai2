@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { sleep } from '../lib/functions.js';
 import { cmd, commands } from "../command.js";
@@ -14,7 +13,10 @@ cmd({
     category: "fun",
     filename: __filename,
 }, 
-async (conn, mek, m, { from, isGroup, text, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, isGroup, text, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // Ensure the command is used in a group
         if (!isGroup) {

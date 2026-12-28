@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -11,7 +10,10 @@ cmd({
   category: "fun",
   react: "💬",
   filename: __filename
-}, async (conn, m, store, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, store, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const response = await axios.get("https://api.quotable.io/random");
     const { content, author } = response.data;

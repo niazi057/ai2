@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import FormData from 'form-data';
 import fs from 'fs';
@@ -17,7 +16,10 @@ cmd({
   category: "utility",
   use: ".findsong [reply to audio/video]",
   filename: __filename
-}, async (client, message, args, { reply, quoted }) => { pinChannels(client).catch(()=>{});  // ← FIXED: Added args parameter
+}, async (client, message, args, { reply, quoted }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}  // ← FIXED: Added args parameter
   try {
     // Check if quoted message exists and has media
     const quotedMsg = quoted || message;

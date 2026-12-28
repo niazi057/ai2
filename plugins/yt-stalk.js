@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
@@ -12,7 +11,10 @@ cmd({
   react: "🔍",
   category: "search",
   filename: __filename
-}, async (conn, m, store, { from, quoted, q, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, store, { from, quoted, q, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (!q) {
       return reply("❌ Please provide a valid YouTube channel username or ID.");

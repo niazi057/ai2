@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ
 import { cmd } from "../command.js";
 import axios from "axios";
@@ -45,7 +44,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -80,7 +82,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -115,7 +120,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -150,7 +158,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -185,7 +196,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -220,7 +234,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -255,7 +272,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -290,7 +310,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -325,7 +348,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -360,7 +386,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -395,7 +424,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -430,7 +462,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -465,7 +500,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -500,7 +538,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -535,7 +576,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -570,7 +614,10 @@ cmd({
     category: "tools",
     react: "🔼",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -606,7 +653,10 @@ cmd({
     category: "tools",
     react: "✨",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -642,7 +692,10 @@ cmd({
     category: "tools",
     react: "🌫️",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -679,7 +732,10 @@ cmd({
     category: "tools",
     react: "🎨",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -714,7 +770,10 @@ cmd({
     category: "tools",
     react: "🎨",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -750,7 +809,10 @@ cmd({
     category: "tools",
     react: "🌟",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -787,7 +849,10 @@ cmd({
     category: "tools",
     react: "🔆",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -822,7 +887,10 @@ cmd({
     category: "tools",
     react: "🔆",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -857,7 +925,10 @@ cmd({
     category: "tools",
     react: "🔆",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -892,7 +963,10 @@ cmd({
     category: "tools",
     react: "🔆",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -928,7 +1002,10 @@ cmd({
     category: "tools",
     react: "🌈",
     filename: __filename,
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from 'axios';
 import { cmd } from '../command.js';
 import config from '../config.js';
@@ -20,7 +19,10 @@ cmd({
     category: "download",
     use: ".igdl <Instagram URL>",
     filename: import.meta.url
-}, async (conn, mek, m, { from, reply, args, q }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, args, q }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const url = q || m.quoted?.text;
         if (!url || !url.includes("instagram.com")) {

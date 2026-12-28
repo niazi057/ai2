@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 // plugins/getpp.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
@@ -14,7 +13,10 @@ cmd({
     category: "other",
     use: ".getpp <phone number> OR reply to a message OR mention someone",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         let targetJid = null;
 

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import axios from "axios";
 import { fileURLToPath } from 'url';
@@ -13,7 +12,10 @@ cmd({
   category: "utility",
   use: ".rw <keyword>",
   filename: __filename
-}, async (conn, m, store, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, m, store, { from, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const query = args.join(" ") || "random";
     const apiUrl = `https://pikabotzapi.vercel.app/random/randomwall/?apikey=anya-md&query=${encodeURIComponent(query)}`;

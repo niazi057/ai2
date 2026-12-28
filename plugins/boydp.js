@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -34,7 +33,10 @@ const caption = `*_ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴀᴅ ʜᴀssᴀɴ_*`;
 
 // Boy DP 1
 cmd({ pattern: "boydp1", desc: "Send boy DP 1", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url1 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp1:", e); await reply("Failed to send image."); }
@@ -42,7 +44,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 2
 cmd({ pattern: "boydp2", desc: "Send boy DP 2", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url2 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp2:", e); await reply("Failed to send image."); }
@@ -50,7 +55,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 3
 cmd({ pattern: "boydp3", desc: "Send boy DP 3", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url3 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp3:", e); await reply("Failed to send image."); }
@@ -58,7 +66,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 4
 cmd({ pattern: "boydp4", desc: "Send boy DP 4", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url4 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp4:", e); await reply("Failed to send image."); }
@@ -66,7 +77,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 5
 cmd({ pattern: "boydp5", desc: "Send boy DP 5", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url5 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp5:", e); await reply("Failed to send image."); }
@@ -74,7 +88,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 6
 cmd({ pattern: "boydp6", desc: "Send boy DP 6", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url6 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp6:", e); await reply("Failed to send image."); }
@@ -82,7 +99,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 7
 cmd({ pattern: "boydp7", desc: "Send boy DP 7", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url7 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp7:", e); await reply("Failed to send image."); }
@@ -90,7 +110,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 8
 cmd({ pattern: "boydp8", desc: "Send boy DP 8", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url8 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp8:", e); await reply("Failed to send image."); }
@@ -98,7 +121,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 9
 cmd({ pattern: "boydp9", desc: "Send boy DP 9", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url9 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp9:", e); await reply("Failed to send image."); }
@@ -106,7 +132,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 10
 cmd({ pattern: "boydp10", desc: "Send boy DP 10", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url10 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp10:", e); await reply("Failed to send image."); }
@@ -114,7 +143,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 11
 cmd({ pattern: "boydp11", desc: "Send boy DP 11", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url11 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp11:", e); await reply("Failed to send image."); }
@@ -122,7 +154,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 12
 cmd({ pattern: "boydp12", desc: "Send boy DP 12", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url12 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp12:", e); await reply("Failed to send image."); }
@@ -130,7 +165,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 13
 cmd({ pattern: "boydp13", desc: "Send boy DP 13", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url13 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp13:", e); await reply("Failed to send image."); }
@@ -138,7 +176,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 14
 cmd({ pattern: "boydp14", desc: "Send boy DP 14", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url14 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp14:", e); await reply("Failed to send image."); }
@@ -146,7 +187,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 15
 cmd({ pattern: "boydp15", desc: "Send boy DP 15", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url15 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp15:", e); await reply("Failed to send image."); }
@@ -154,7 +198,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 16
 cmd({ pattern: "boydp16", desc: "Send boy DP 16", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url16 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp16:", e); await reply("Failed to send image."); }
@@ -162,7 +209,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 17
 cmd({ pattern: "boydp17", desc: "Send boy DP 17", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url17 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp17:", e); await reply("Failed to send image."); }
@@ -170,7 +220,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 18
 cmd({ pattern: "boydp18", desc: "Send boy DP 18", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url18 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp18:", e); await reply("Failed to send image."); }
@@ -178,7 +231,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 19
 cmd({ pattern: "boydp19", desc: "Send boy DP 19", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url19 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp19:", e); await reply("Failed to send image."); }
@@ -186,7 +242,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 20
 cmd({ pattern: "boydp20", desc: "Send boy DP 20", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url20 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp20:", e); await reply("Failed to send image."); }
@@ -194,7 +253,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 21
 cmd({ pattern: "boydp21", desc: "Send boy DP 21", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url21 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp21:", e); await reply("Failed to send image."); }
@@ -202,7 +264,10 @@ async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
 
 // Boy DP 22
 cmd({ pattern: "boydp22", desc: "Send boy DP 22", category: "boydp", react: "👦", filename: __filename },
-async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await conn.sendMessage(from, { image: { url: boyDpUrls.url22 }, mimetype: 'image/jpeg', caption }, { quoted: mek });
     } catch (e) { console.error("Error in boydp22:", e); await reply("Failed to send image."); }

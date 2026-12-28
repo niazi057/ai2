@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -12,7 +11,10 @@ cmd({
   category: "utility",
   use: ".boom <count> <message>",
   filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     // Check if user provided count and message
     if (args.length < 2) {

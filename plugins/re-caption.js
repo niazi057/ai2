@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -11,7 +10,10 @@ cmd({
   desc: "Add or change caption of media/document",
   category: "utility",
   filename: __filename
-}, async (client, message, match, { from }) => { pinChannels(client).catch(()=>{});
+}, async (client, message, match, { from }) => { try { client.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { client.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     if (!message.quoted) {
       return await client.sendMessage(from, {

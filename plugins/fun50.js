@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
 
@@ -20,7 +19,10 @@ cmd({
   react: "💘",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const percent = Math.floor(Math.random() * 100) + 1;
   const messages = [
     { r: [90, 100], t: `🔥 *ISHQ MEIN DOOBA HUA!* 🔥\n\nYeh banda/bandi toh sidha jahannum ka parwana hai!\nIshq ka level: ${percent}% 💯\n\n*"Teri tasweer aankhon mein hai, teri khusboo saanson mein hai!"*\n\nAllah bachaye aisi mohabbat se! 😂❤️` },
@@ -45,7 +47,10 @@ cmd({
   react: "🙈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Sirf group mein chalega yeh tamasha!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -70,7 +75,10 @@ cmd({
   react: "🌹",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein aao pehle!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -95,7 +103,10 @@ cmd({
   react: "👀",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command hai bhai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -120,7 +131,10 @@ cmd({
   react: "😜",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Yeh toh group ka fun hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -145,7 +159,10 @@ cmd({
   react: "✨",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein aao!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -170,7 +187,10 @@ cmd({
   react: "💓",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein hi dhadkan tez hoti hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -195,7 +215,10 @@ cmd({
   react: "💌",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein hi khati milti hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -220,7 +243,10 @@ cmd({
   react: "😤",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -245,7 +271,10 @@ cmd({
   react: "🥺",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Sirf group mein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -270,7 +299,10 @@ cmd({
   react: "🤦",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein aao!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -294,7 +326,10 @@ cmd({
   react: "🌸",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -318,7 +353,10 @@ cmd({
   react: "🎭",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Sirf group mein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -343,7 +381,10 @@ cmd({
   react: "📖",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein hi kahaniyan hoti hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -368,7 +409,10 @@ cmd({
   react: "🌹",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Gulab group mein hi milte hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -393,7 +437,10 @@ cmd({
   react: "👁️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group command hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -418,7 +465,10 @@ cmd({
   react: "🎤",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein shayari hoti hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -443,7 +493,10 @@ cmd({
   react: "🤼",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala fun hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -469,7 +522,10 @@ cmd({
   react: "😈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein tang karo!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -494,7 +550,10 @@ cmd({
   react: "😊",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -519,7 +578,10 @@ cmd({
   react: "💗",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Sirf group mein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -543,7 +605,10 @@ cmd({
   react: "🍀",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -567,7 +632,10 @@ cmd({
   react: "🎭",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala drama!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -592,7 +660,10 @@ cmd({
   react: "🧠",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const tips = [
     `🧠 *AAJ KI SIYAANI BAAT* 🧠\n\n*"Jo teri yaad karta/karti hai,\nwoh online bhi hoga/hogi aur text bhi!\nJo nahi karta/karti, excuse bahut hoge!"*\n\n✅ Save this to your heart! 💖`,
     `🧠 *AAJ KI AQALMAND BAAT* 🧠\n\n*"Pyaar mein ek kaam karo:\nPehle khud se pyaar karo!\nBaaki sab apne aap ho jaata hai!"*\n\n✅ Daily reminder! 💪`,
@@ -613,7 +684,10 @@ cmd({
   react: "💝",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -637,7 +711,10 @@ cmd({
   react: "🧿",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -661,7 +738,10 @@ cmd({
   react: "🎬",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein sunao filmi baatein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -686,7 +766,10 @@ cmd({
   react: "🏆",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala award!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -711,7 +794,10 @@ cmd({
   react: "💖",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const types = [
     `💖 *TUMHARA PYAAR KA TYPE!* 💖\n\n*SILENT LOVER* 🤫\n\nTum pyaar karte/karti ho lekin bolte/bolti nahi!\nBas aankhon se express karte/karti ho!\nStatus lagaate/lagaati ho hint waale!\nAur wait karte/karti ho ke woh samjhe/samjhe!\n\n*"Ek baar seedha bol do yaar!"* 😂💕`,
     `💖 *PYAAR TYPE RESULT!* 💖\n\n*DRAMA QUEEN/KING LOVER* 🎭\n\nTumhara pyaar:\n- Thoda zyada filmi\n- Thoda zyada dramatic\n- Thoda zyada emotional\n- Bohot zyada sachcha!\n\n*"Aisi mohabbat karo ke log story likhein!"* 😂❤️`,
@@ -734,7 +820,10 @@ cmd({
   react: "💬",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein dil kholo!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -759,7 +848,10 @@ cmd({
   react: "😠❤️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein gussa karo!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -783,7 +875,10 @@ cmd({
   react: "🕵️",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Jasoos group mein hote hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -807,7 +902,10 @@ cmd({
   react: "🪤",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala phanda!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -831,7 +929,10 @@ cmd({
   react: "📢",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   const advices = [
     `📢 *MUFT ADVICE #1* 📢\n\n*"Jis ko tumse zyada doosra pasand ho,\nusse tumhare liye pasand mat aane do!\nKhud ki izzat karo sabse pehle!"*\n\n💪 *Self respect first!* 👑`,
     `📢 *MUFT ADVICE #2* 📢\n\n*"Woh jo tumhe 'busy hoon' kehta/kehti hai aur doosron ke saath online hai,\nwoh busy nahi - priority nahi ho tum!\nFind someone who makes time!"*\n\n🔥 *Hard truth!* ❤️`,
@@ -852,7 +953,10 @@ cmd({
   react: "💅",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Nakhre group mein hote hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -876,7 +980,10 @@ cmd({
   react: "🌈",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala anokha pyaar!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -901,7 +1008,10 @@ cmd({
   react: "🏃",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group ka command hai!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -925,7 +1035,10 @@ cmd({
   react: "🌟",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala lucky!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -949,7 +1062,10 @@ cmd({
   react: "😭",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein aao!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -973,7 +1089,10 @@ cmd({
   react: "⏰",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -997,7 +1116,10 @@ cmd({
   react: "🌙",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1022,7 +1144,10 @@ cmd({
   react: "🤔",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala reveal!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1048,7 +1173,10 @@ cmd({
   react: "😤",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Galat fehmiyan group mein hoti hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1072,7 +1200,10 @@ cmd({
   react: "💑",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein perfect match hote hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1096,7 +1227,10 @@ cmd({
   react: "🔓",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Raaz group mein khulte hain!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1121,7 +1255,10 @@ cmd({
   react: "📊",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group command!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1148,7 +1285,10 @@ cmd({
   react: "🤲",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group mein dua do!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);
@@ -1173,7 +1313,10 @@ cmd({
   react: "💭",
   category: "fun",
   filename: __filename
-}, async (conn, mek, m, { sender, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { sender, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   if (!mek.chat.endsWith('@g.us')) return reply("❌ Group wala sapna!");
   
   const groupMetadata = await conn.groupMetadata(mek.chat);

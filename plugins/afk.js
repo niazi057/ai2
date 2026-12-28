@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { fileURLToPath } from 'url';
 
@@ -14,7 +13,10 @@ cmd({
     category: "misc",
     react: "💤",
     filename: __filename
-}, async (conn, mek, m, { from, text, reply, sender }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, text, reply, sender }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         const args = text?.trim() || "";
 

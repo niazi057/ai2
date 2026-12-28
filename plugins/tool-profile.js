@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import { getBuffer, fetchJson } from '../lib/functions.js';
 import { fileURLToPath } from 'url';
@@ -14,7 +13,10 @@ cmd({
     use: '.person [@tag or reply]',
     filename: __filename
 },
-async (conn, mek, m, { from, sender, isGroup, reply, quoted, participants }) => { pinChannels(conn).catch(()=>{});
+async (conn, mek, m, { from, sender, isGroup, reply, quoted, participants }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         // 1. DETERMINE TARGET USER
         let userJid = quoted?.sender || 

@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 import FormData from 'form-data';
@@ -75,7 +74,10 @@ cmd({
   category: "utility",
   use: ".tourl [reply to media]",
   filename: __filename
-}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const { quotedMsg, mimeType } = readMedia(m);
 
@@ -131,7 +133,10 @@ cmd({
   category: "utility",
   use: ".tourl2 [reply to image] or .tourl2 <image url>",
   filename: __filename
-}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args, q }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args, q }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const query = String(q || (Array.isArray(args) ? args.join(' ') : '') || '').trim();
     const urlMatch = query.match(/(https?:\/\/[^\s]+)/i);
@@ -199,7 +204,10 @@ cmd({
   category: "utility",
   use: ".tourl3 [reply to media]",
   filename: __filename
-}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, quoted, body, isCmd, command, args }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     const { quotedMsg, mimeType } = readMedia(m);
 

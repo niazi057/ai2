@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
@@ -187,7 +186,10 @@ cmd({
     category: "owner",
     use: ".status",
     filename: __filename
-}, async (conn, mek, m, { from, reply, react }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply, react }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await react('⏳');
         const servers = await fetchServers();
@@ -244,7 +246,10 @@ cmd({
     category: "group",
     use: ".chreact <channel_post_url> [emojis] [server_selection]",
     filename: __filename
-}, async (conn, mek, m, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args[0]) return reply(`❌ *Please provide a channel post URL!*\n\n📌 *Usage:* .chreact <url> [emojis] [selection]\n\n🎯 *Selection:*\n• \`5\` → first 5 servers\n• \`5+10\` → servers 5 to 10\n• \`#1/2/3\` → specific servers`);
 
@@ -319,7 +324,10 @@ cmd({
     category: "owner",
     use: ".pair 923427582XXX",
     filename: __filename
-}, async (conn, mek, m, { from, args, q, sender, senderNumber, reply, react }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, q, sender, senderNumber, reply, react }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         await react('⏳');
         let phoneNumber;
@@ -406,7 +414,10 @@ cmd({
     category: "group",
     use: ".vote <channel_post_url> <option...> [server_selection]",
     filename: __filename
-}, async (conn, mek, m, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     try {
         if (!args[0]) {
             return reply(`❌ *Please provide a channel post URL!*

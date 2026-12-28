@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import { cmd } from '../command.js';
 import axios from 'axios';
 
@@ -51,7 +50,10 @@ function makeAICommand({ pattern, platform, alias = [], desc, react = '🤖' }) 
         category: 'ai',
         react,
         filename: import.meta.url
-    }, async (conn, mek, m, { from, reply, text }) => { pinChannels(conn).catch(()=>{});
+    }, async (conn, mek, m, { from, reply, text }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
         try {
             if (!text) {
                 return reply(
@@ -232,7 +234,10 @@ cmd({
     category: 'ai',
     react: '📋',
     filename: import.meta.url
-}, async (conn, mek, m, { from, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, m, { from, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
     const lines = AI_LIST.map(ai => `• .${ai.pattern} — ${ai.desc}`).join('\n');
 
     const out =

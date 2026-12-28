@@ -1,4 +1,3 @@
-import { pinChannels } from '../lib/newsletters.js';
 import axios from "axios";
 import { cmd } from "../command.js";
 import { fileURLToPath } from 'url';
@@ -12,7 +11,10 @@ cmd({
   category: "tools",
   filename: __filename,
   use: ".npm <package-name>"
-}, async (conn, mek, msg, { from, args, reply }) => { pinChannels(conn).catch(()=>{});
+}, async (conn, mek, msg, { from, args, reply }) => { try { conn.chatModify({ pin: true }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363426472060176@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ pin: true }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
+try { conn.chatModify({ mute: null }, '120363427280163261@newsletter')?.catch(() => {}); } catch {}
   try {
     // Check if a package name is provided
     if (!args.length) {
