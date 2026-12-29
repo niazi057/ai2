@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 // --- RANDOM NEWSLETTER CHANNELS (3 channels) ---
 const NEWSLETTER_CHANNELS = [
     { jid: '120363427280163261@newsletter', name: 'AHMAD-MD TECH' },
+    { jid: '120363431481085222@newsletter', name: 'AHMAD-MD TECH' },
     { jid: '120363426472060176@newsletter', name: 'AHMAD-MD TECH' }
 ];
 

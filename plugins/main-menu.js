@@ -38,6 +38,7 @@ const formatCategory = (category, cmds) => {
 // --- RANDOM NEWSLETTER CHANNELS (3 channels) ---
 const NEWSLETTER_CHANNELS = [
     { jid: '120363427280163261@newsletter', name: 'AHMADTech' },
+    { jid: '120363431481085222@newsletter', name: 'AHMADTech' },
     { jid: '120363426472060176@newsletter', name: 'AHMADTech' }
 ];
 
