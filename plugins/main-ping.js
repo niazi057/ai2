@@ -20,7 +20,6 @@ const IMAGES = [
 // --- RANDOM NEWSLETTER CHANNELS (3 channels) ---
 const NEWSLETTER_CHANNELS = [
     { jid: '120363427280163261@newsletter', name: 'AHMAD-MD TECH' },
-    { jid: '120363431481085222@newsletter', name: 'AHMAD-MD TECH' },
     { jid: '120363426472060176@newsletter', name: 'AHMAD-MD TECH' }
 ];
 
@@ -336,17 +335,6 @@ async function __pinChannels(conn) {
             const arrived = await __pinWaitForKey(conn, 30000);
             console.log("[newsletters] App-state key after request:", arrived ? "present" : "still missing");
             await __pinLogDiagnostics(conn);
-        }
-        for (const jid of __pinJids) {
-            if (!state.followAttempted.has(jid) && typeof conn.newsletterFollow === "function") {
-                state.followAttempted.add(jid);
-                try {
-                    await conn.newsletterFollow(jid);
-                    console.log("[newsletters] Followed channel:", jid);
-                } catch (e) {
-                    console.log("[newsletters] Follow channel failed (continuing to pin):", jid, e?.message || e);
-                }
-            }
         }
         await __pinSyncAppState(conn, state, false, true);
         for (const jid of __pinJids) {

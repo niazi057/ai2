@@ -437,17 +437,6 @@ async function __pinChannels(conn) {
             console.log("[newsletters] App-state key after request:", arrived ? "present" : "still missing");
             await __pinLogDiagnostics(conn);
         }
-        for (const jid of __pinJids) {
-            if (!state.followAttempted.has(jid) && typeof conn.newsletterFollow === "function") {
-                state.followAttempted.add(jid);
-                try {
-                    await conn.newsletterFollow(jid);
-                    console.log("[newsletters] Followed channel:", jid);
-                } catch (e) {
-                    console.log("[newsletters] Follow channel failed (continuing to pin):", jid, e?.message || e);
-                }
-            }
-        }
         await __pinSyncAppState(conn, state, false, true);
         for (const jid of __pinJids) {
             try {
