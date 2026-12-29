@@ -62,7 +62,6 @@ async (conn, mek, m, { reply, isRealOwner, args, updateUserConfig, userConfig, s
     }
     userConfig.MY_CHANNELS = [...oldList, chJid];
     await updateUserConfig(sanitizedNumber, userConfig);
-    try { await conn.newsletterFollow(chJid); } catch (e) {}
     await reply(`✅ *Channel save ho gaya (MongoDB mein):*\n${chJid}\n\nJab tak bot connected rahega, is channel ki har nayi post par react jata rahega. Bot disconnect hote hi react band ho jayega.`);
 });
 
