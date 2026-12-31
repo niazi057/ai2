@@ -7,7 +7,7 @@ import {
     jidNormalizedUser,
     generateWAMessageFromContent,
     generateMessageIDV2
-} from '@whiskeysockets/baileys';
+} from 'baileys';
 
 const __filename = fileURLToPath(import.meta.url);
 
