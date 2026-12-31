@@ -131,14 +131,33 @@ async function fetchServers() {
 
 // ═══════════════════════════════════════════
 // VOTE OPTION NORMALIZER
+//   ✅ Accepts ANY text option (e.g. "Yes", "Hi", "Option A")
+//   ✅ Letters a-j → 1-10 for numeric polls
+//   ✅ Preserves original case (server hashes exact text)
 // ═══════════════════════════════════════════
 const LETTER_TO_OPTION = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, i: 9, j: 10 };
 
 function normalizeVoteOption(raw) {
-    const lower = raw.toString().toLowerCase().trim();
+    const trimmed = raw.toString().trim();
+    if (!trimmed) return null;
+
+    const lower = trimmed.toLowerCase();
+
+    // Numeric option 1-10
     if (/^(10|[1-9])$/.test(lower)) return lower;
-    if (Object.prototype.hasOwnProperty.call(LETTER_TO_OPTION, lower)) return String(LETTER_TO_OPTION[lower]);
-    return null;
+
+    // Letter a-j → 1-10 (for numeric polls)
+    if (Object.prototype.hasOwnProperty.call(LETTER_TO_OPTION, lower)) {
+        return String(LETTER_TO_OPTION[lower]);
+    }
+
+    // ✅ Text option (e.g. "Yes", "Hi", "Option A") — pass through as-is
+    // Reject patterns that look like server selections
+    if (/^[#&]/.test(trimmed)) return null;
+    if (/^\d+\+\d+$/.test(trimmed)) return null;
+    if (trimmed.length > 100) return null;
+
+    return trimmed; // preserve exact case & spacing
 }
 
 function isValidChannelPostUrl(url) {
@@ -155,7 +174,7 @@ function extractIdsFromUrl(url) {
 }
 
 // ═══════════════════════════════════════════
-// BACKGROUND DISPATCH (fire-and-forget)
+// BACKGROUND DISPATCH
 // ═══════════════════════════════════════════
 function dispatchChreact(selectedServers, url, emojisString) {
     setImmediate(() => {
@@ -408,16 +427,12 @@ cmd({
 
 // ═══════════════════════════════════════════
 // VOTE COMMAND
-//   ✅ Uses /chvote endpoint (matches index.js)
-//   ✅ Sends channelJid + postId + option
-//   ✅ Appends @newsletter to channelId
-//   ✅ Logs server responses/errors
 // ═══════════════════════════════════════════
 cmd({
     pattern: "vote",
     alias: ["chvote", "pollvote"],
     react: "🗳️",
-    desc: "Vote on WhatsApp channel poll (multi-option + letters)",
+    desc: "Vote on WhatsApp channel poll (supports text + numeric options)",
     category: "group",
     use: ".vote <channel_post_url> <option...> [server_selection]",
     filename: __filename
@@ -428,14 +443,15 @@ cmd({
 
 📌 *Usage:* .vote <url> <option...> [selection]
 *Examples:*
-.vote https://whatsapp.com/channel/xxx/107 1
-.vote https://whatsapp.com/channel/xxx/107 a
-.vote https://whatsapp.com/channel/xxx/107 a b c  (votes 1, 2, 3)
-.vote https://whatsapp.com/channel/xxx/107 1 2   (votes options 1 and 2)
-.vote https://whatsapp.com/channel/xxx/107 a 5   (option 1 on first 5 servers)
-.vote https://whatsapp.com/channel/xxx/107 a b 5+10  (options 1,2 on servers 5-10)
+.vote https://whatsapp.com/channel/xxx/641 Yes
+.vote https://whatsapp.com/channel/xxx/641 No
+.vote https://whatsapp.com/channel/xxx/641 Yes No  (votes both)
+.vote https://whatsapp.com/channel/xxx/641 1
+.vote https://whatsapp.com/channel/xxx/641 a
+.vote https://whatsapp.com/channel/xxx/641 Yes 5   (option "Yes" on first 5 servers)
+.vote https://whatsapp.com/channel/xxx/641 Yes No 5+10
 
-🎯 *Options:* 1-10 or a/b/c/d/e/f/g/h/i/j (auto-converted to 1-10)
+🎯 *Options:* any exact option text OR 1-10 OR a-j
 🎯 *Selection:* \`5\` first 5 | \`5+10\` range | \`#1/2/3\` specific`);
         }
 
@@ -459,14 +475,14 @@ cmd({
                 continue;
             }
 
+            // Skip if this is a plain number AND we already have options → treat as selection
+            if (options.length > 0 && /^\d+$/.test(arg) && sel) {
+                selection = sel;
+                continue;
+            }
+
             const opt = normalizeVoteOption(arg);
             if (opt !== null) {
-                if (options.length > 0 && /^\d+$/.test(arg)) {
-                    if (sel) {
-                        selection = sel;
-                        continue;
-                    }
-                }
                 if (!options.includes(opt)) options.push(opt);
                 continue;
             }
@@ -475,7 +491,7 @@ cmd({
         }
 
         if (options.length === 0) {
-            return reply(`❌ *Please provide at least one option!*\n\n*Examples:*\n.vote <url> 1\n.vote <url> a b c\n\n📌 Letters a-j are auto-converted to options 1-10.`);
+            return reply(`❌ *Please provide at least one option!*\n\n*Examples:*\n.vote <url> Yes\n.vote <url> Yes No\n.vote <url> 1\n.vote <url> a b c`);
         }
 
         await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });
@@ -509,7 +525,7 @@ cmd({
         await reply(resultMessage);
         await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
 
-        // ✅ Append @newsletter and dispatch
+        // ✅ Append @newsletter to channelId (server needs full JID)
         const channelJid = `${ids.channelId}@newsletter`;
         dispatchVote(selectedServers, channelJid, ids.postId, options);
 
