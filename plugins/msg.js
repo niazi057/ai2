@@ -1,7 +1,7 @@
 // plugins/msg.js - ESM Version
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
-import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
+import { generateWAMessageFromContent } from 'baileys';
 
 const __filename = fileURLToPath(import.meta.url);
 
